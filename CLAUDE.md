@@ -3,19 +3,24 @@
 ## What this is
 The public website for SkillsHiveX (SHX), a UK community that helps people find the right collaborators, shape the right work and move towards their next measurable success together.
 Live: https://skillshivex.co.uk · Staging (password-protected): https://staging.skillshivex.co.uk
+Temporary review site while ICUK uploads are on hold (public, noindex): https://mike-shx.github.io/shx-website/
 
 ## How the repo is laid out
 - `site/` – everything that goes on the web. Only this folder is uploaded to the hosting.
 - `site/index.php` – the home page. Each other page is a folder with its own `index.php`: `project/`, `join/`, `how-it-works/`, `case-studies/`, `our-story/` (addresses like `/project/`).
 - `site/includes/header.php` and `site/includes/footer.php` – the shared header and footer, pulled into every page with PHP. Each page sets `$page` and `$title` first.
-- `site/css/site.css`, `site/js/site.js`, `site/img/` – shared styles, script and images. Use root-relative paths (`/img/…`).
-- `.github/workflows/deploy-staging.yml` – the automatic upload of `site/` to ICUK staging. There is no live-site deploy yet. Staging uses plain FTP (ICUK doesn't support FTPS); the upload method is waiting on an ICUK ticket. Don't change workflows without Mike's OK.
-- `CLAUDE.md`, `README.md`, `.gitignore`, `.gitattributes` – repo files, never uploaded.
+- `site/css/site.css`, `site/js/site.js`, `site/img/` – shared styles, script and images.
+- Base address: the header sets `$base` from `SHX_BASE` (empty on ICUK, `/shx-website` on the preview). Every root path in PHP is written `<?= $base ?>/img/…`, `<?= $base ?>/project/` and so on; `site.js` gets it from `data-base` on `<html>`. Paths inside `site.css` must be relative (`../img/…`). Pages must not use `$_SERVER` or anything else that needs a web server, because the build runs them without one.
+- `build/build.sh <output> <base> <noindex 0|1>` – turns the PHP pages into plain HTML with folder addresses (`/project/index.html`) and copies `css/`, `js/`, `img/`. It fails on PHP warnings, on root paths missing the base, and on noindex being where it shouldn't. Output goes in `_build/`, never committed.
+- `.github/workflows/preview-pages.yml` – runs on each push to `staging`: publishes the preview build (base `/shx-website`, noindex tag, `robots.txt`) to GitHub Pages, and attaches the ICUK build (no base, no noindex) to the run as `shx-site-icuk.zip` for the manual upload at go-live. Noindex and `robots.txt` must never go into the ICUK build.
+- `.github/workflows/deploy-staging.yml` – FTP upload of `site/` to ICUK staging. Manual only (Actions → Deploy to staging → Run workflow) while ICUK uploads are on hold; plain FTP (ICUK doesn't support FTPS), waiting on an ICUK ticket. There is no live-site deploy yet. Don't change workflows without Mike's OK.
+- GitHub settings this relies on: Pages source is "GitHub Actions", and the `github-pages` environment allows the `staging` branch.
+- `CLAUDE.md`, `README.md`, `.gitignore`, `.gitattributes`, `build/` – repo files, never uploaded.
 
 ## Branches and publishing (most important)
 - Always work on the `staging` branch. Never commit to or push `main`.
-- Pushing to `staging` updates staging.skillshivex.co.uk automatically.
-- After pushing, tell Mike what changed and give him the staging link to check.
+- Pushing to `staging` updates the GitHub Pages preview automatically (not ICUK staging, which is manual for now).
+- After pushing, check the "Preview on GitHub Pages" run is green, then tell Mike what changed and give him the preview link to check.
 - To publish, open a pull request from `staging` to `main`, then STOP. A person reviews and merges it. Never merge it yourself.
 - Keep changes small and focused, one fix or feature per commit, with a clear commit message.
 
