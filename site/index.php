@@ -15,8 +15,8 @@ require __DIR__ . '/includes/header.php';
         <p class="lede">Bring your skills and your projects and find your people.</p>
         <p class="lede punch">Doing work your way doesn't have to mean doing it alone.</p>
         <div class="doors">
-          <a class="btn solid" href="/project/">Bring a project</a>
-          <a class="btn line" href="/join/">Join the hive</a>
+          <a class="btn solid" href="<?= $base ?>/project/">Bring a project</a>
+          <a class="btn line" href="<?= $base ?>/join/">Join the hive</a>
         </div>
       </div>
       <div class="swarm-panel" data-note="Swarm runs full width behind the copy and gathers here. Centre: Mike and the six Inner Hive founders (Alan replaced Ollie, 25 Nov) (amber rings). Outer rings: example heroes, repeated, until more members have avatars. V2: hover over an avatar to enlarge it (tap on mobile). Later: reveal first names and primary skills">
@@ -75,7 +75,7 @@ require __DIR__ . '/includes/header.php';
         <h2>All skills, all sectors, all styles. <em>All collaborative</em>.</h2>
       </div>
       <div class="cards" id="homeCases"></div>
-      <p style="margin-top:28px"><a class="btn line" href="/case-studies/">See all case studies</a></p>
+      <p style="margin-top:28px"><a class="btn line" href="<?= $base ?>/case-studies/">See all case studies</a></p>
     </div>
   </section>
 
@@ -108,7 +108,7 @@ require __DIR__ . '/includes/header.php';
         <h2>"What's the exit plan?" <em>I hadn't even left yet.</em></h2>
         <p class="muted">At my Royal Mail leaving drinks, everyone asked the same question. My answer then is my answer now: build a community of people who collaborate on projects, step up, and run the community themselves. Nobody knew what I was talking about.</p>
         <p class="muted">Fifteen years of pop-up teams later, those people became SkillsHiveX.</p>
-        <p><a class="btn line" href="/our-story/">Read our story</a></p>
+        <p><a class="btn line" href="<?= $base ?>/our-story/">Read our story</a></p>
       </div>
       <div class="stack" style="justify-content:center">
         <span class="eyebrow">How we work together</span>

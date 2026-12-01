@@ -21,13 +21,13 @@ require __DIR__ . '/../includes/header.php';
         <span class="eyebrow">For project holders</span>
         <h2>You retain your client relationship.</h2>
         <p class="muted">Whether you have time to lead the project or not, you are in control. Either build and manage the team yourself, or appoint a Sidekick.</p>
-        <p><a class="btn solid" href="/project/">Bring a project</a></p>
+        <p><a class="btn solid" href="<?= $base ?>/project/">Bring a project</a></p>
       </div>
       <div class="stack">
         <span class="eyebrow">For members</span>
         <h2>You choose how you take part.</h2>
         <p class="muted">Lead, share or support. Paid, shared, a favour or free. Your contributions to the hive are recognised, and the conversations count as much as the projects.</p>
-        <p><a class="btn line" href="/join/">Join the hive</a></p>
+        <p><a class="btn line" href="<?= $base ?>/join/">Join the hive</a></p>
       </div>
     </div>
   </section>

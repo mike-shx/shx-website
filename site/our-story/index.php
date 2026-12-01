@@ -21,25 +21,25 @@ require __DIR__ . '/../includes/header.php';
       <figure class="gn-ch" id="gn-c1" data-note="Artwork to update (Lewis): panel 3 text still says the journey itself became the plan">
         <figcaption class="sr"><span class="eyebrow">Chapter 1</span><b>The Maverick</b><span class="muted">An entrepreneurial mindset. A willingness to say yes. Until everything changed.</span></figcaption>
         <div class="gn-scroll" tabindex="0" role="region" aria-label="Chapter 1 comic strip, scroll sideways on small screens">
-          <img src="/img/story/chapter-1.jpg" width="1122" height="310" alt="Chapter 1, The Maverick: comic panels 1 to 3. Panel 1, 13 years of saying yes. Panel 2, The restructure. Panel 3, The leaving drinks question." loading="lazy">
+          <img src="<?= $base ?>/img/story/chapter-1.jpg" width="1122" height="310" alt="Chapter 1, The Maverick: comic panels 1 to 3. Panel 1, 13 years of saying yes. Panel 2, The restructure. Panel 3, The leaving drinks question." loading="lazy">
         </div>
       </figure>
       <figure class="gn-ch" id="gn-c2">
         <figcaption class="sr"><span class="eyebrow">Chapter 2</span><b>The First Hive</b><span class="muted">A bold idea. An early setback. A clearer way forward.</span></figcaption>
         <div class="gn-scroll" tabindex="0" role="region" aria-label="Chapter 2 comic strip, scroll sideways on small screens">
-          <img src="/img/story/chapter-2.jpg" width="1122" height="274" alt="Chapter 2, The First Hive: comic panels 4 to 6. Panel 4, The 2010 platform. Panel 5, A £20–30k investment. Panel 6, Rethink and keep going." loading="lazy">
+          <img src="<?= $base ?>/img/story/chapter-2.jpg" width="1122" height="274" alt="Chapter 2, The First Hive: comic panels 4 to 6. Panel 4, The 2010 platform. Panel 5, A £20–30k investment. Panel 6, Rethink and keep going." loading="lazy">
         </div>
       </figure>
       <figure class="gn-ch" id="gn-c3" data-note="Artwork to update (Lewis): panel 7 Baringa to University of Greenwich, 8 add MBA, 9 Swarm X to The Swarm, 10 add Slinky, 11 BAFTA winner to nominee">
         <figcaption class="sr"><span class="eyebrow">Chapter 3</span><b>Assembling the Team</b><span class="muted">The right people. Real opportunities. A growing movement.</span></figcaption>
         <div class="gn-scroll" tabindex="0" role="region" aria-label="Chapter 3 comic strip, scroll sideways on small screens">
-          <img src="/img/story/chapter-3.jpg" width="1122" height="318" alt="Chapter 3, Assembling the Team: comic panels 7 to 11. Panel 7, University of Greenwich. Panel 8, Alan joins. Panel 9, The Swarm. Panel 10, Take Your Shot (with Slinky and Sony). Panel 11, A BAFTA nominee." loading="lazy">
+          <img src="<?= $base ?>/img/story/chapter-3.jpg" width="1122" height="318" alt="Chapter 3, Assembling the Team: comic panels 7 to 11. Panel 7, University of Greenwich. Panel 8, Alan joins. Panel 9, The Swarm. Panel 10, Take Your Shot (with Slinky and Sony). Panel 11, A BAFTA nominee." loading="lazy">
         </div>
       </figure>
       <figure class="gn-ch" id="gn-c4">
         <figcaption class="sr"><span class="eyebrow">Chapter 4</span><b>SkillsHiveX</b><span class="muted">Fifteen years on. A thriving community. A brighter together.</span></figcaption>
         <div class="gn-scroll" tabindex="0" role="region" aria-label="Chapter 4 comic strip, scroll sideways on small screens">
-          <img src="/img/story/chapter-4.jpg" width="1122" height="414" alt="Chapter 4, SkillsHiveX: comic panels 12 to 14. Panel 12, 15 years of building. Panel 13, A community that stewards itself. Panel 14, Come and be part of it." loading="lazy">
+          <img src="<?= $base ?>/img/story/chapter-4.jpg" width="1122" height="414" alt="Chapter 4, SkillsHiveX: comic panels 12 to 14. Panel 12, 15 years of building. Panel 13, A community that stewards itself. Panel 14, Come and be part of it." loading="lazy">
         </div>
       </figure>
             <details class="gn-details">
@@ -50,7 +50,7 @@ require __DIR__ . '/../includes/header.php';
   </section>
   <div class="gn-box" id="gnBox" hidden role="dialog" aria-modal="true" aria-label="The SkillsHiveX origin story, full page">
     <button class="gn-close" type="button" id="gnClose">Close</button>
-    <img src="/img/story/novel.jpg" width="1122" height="1402" alt="The SkillsHiveX origin story: the full graphic novel page, four chapters and fourteen panels.">
+    <img src="<?= $base ?>/img/story/novel.jpg" width="1122" height="1402" alt="The SkillsHiveX origin story: the full graphic novel page, four chapters and fourteen panels.">
   </div>
   <section class="blk alt band">
     <div class="wrap stack">

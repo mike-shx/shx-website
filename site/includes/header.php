@@ -2,31 +2,40 @@
 // Shared top of every page. Each page sets $page (and $title) before including this.
 $page  = $page ?? '';
 $title = $title ?? 'SkillsHiveX Site V3';
+
+// Base address put in front of every link, image, CSS and JS path. Empty on ICUK, so addresses stay as /project/ etc.
+// The GitHub Pages preview build sets SHX_BASE=/shx-website (see build/build.sh).
+$base = rtrim((string) getenv('SHX_BASE'), '/');
+// Preview builds only (SHX_NOINDEX=1): keep the page out of search engines. Never set for ICUK.
+$noindex = getenv('SHX_NOINDEX') === '1';
 ?>
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-base="<?= htmlspecialchars($base) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<?php if ($noindex): ?>
+<meta name="robots" content="noindex, nofollow">
+<?php endif; ?>
 <title><?= htmlspecialchars($title) ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="<?= $base ?>/css/site.css">
 </head>
 <body>
 
 <header class="site band">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="SkillsHiveX home">
-      <img class="logo" src="/img/logo.png" alt="SkillsHiveX" width="355" height="171">
+    <a class="brand" href="<?= $base ?>/" aria-label="SkillsHiveX home">
+      <img class="logo" src="<?= $base ?>/img/logo.png" alt="SkillsHiveX" width="355" height="171">
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
-      <a href="/how-it-works/"<?= $page === 'how-it-works' ? ' aria-current="page"' : '' ?>>How it works</a>
-      <a href="/case-studies/"<?= $page === 'case-studies' ? ' aria-current="page"' : '' ?>>Case studies</a>
-      <a href="/our-story/"<?= $page === 'our-story' ? ' aria-current="page"' : '' ?>>Our story</a>
-      <a href="/join/"<?= $page === 'join' ? ' aria-current="page"' : '' ?>>Join the hive</a>
-      <a class="btn solid" href="/project/"<?= $page === 'project' ? ' aria-current="page"' : '' ?>>Bring a project</a>
+      <a href="<?= $base ?>/how-it-works/"<?= $page === 'how-it-works' ? ' aria-current="page"' : '' ?>>How it works</a>
+      <a href="<?= $base ?>/case-studies/"<?= $page === 'case-studies' ? ' aria-current="page"' : '' ?>>Case studies</a>
+      <a href="<?= $base ?>/our-story/"<?= $page === 'our-story' ? ' aria-current="page"' : '' ?>>Our story</a>
+      <a href="<?= $base ?>/join/"<?= $page === 'join' ? ' aria-current="page"' : '' ?>>Join the hive</a>
+      <a class="btn solid" href="<?= $base ?>/project/"<?= $page === 'project' ? ' aria-current="page"' : '' ?>>Bring a project</a>
     </nav>
   </div>
 </header>

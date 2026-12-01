@@ -1,12 +1,14 @@
 (function(){
   const css = getComputedStyle(document.documentElement);
   const tok = n => css.getPropertyValue(n).trim();
+  // Base address from the shared header (empty on ICUK, /shx-website on the GitHub Pages preview)
+  const base = document.documentElement.dataset.base || '';
   const tints = ['#f9a513','#fbb317','#a7b3b5','#d9c7a3','#7f9396','#e8dcc4','#c48a1f','#f8f7f9'];
   const initials = ['MO','JS','LH','ST','OO','RB','KG','IS','GB','SI','AM','PT','CW','DN','EF','HV','NB','RK','TL','YA','BW','JM','LP','FC','AD','QE','VR','MZ','SH','KO','WD','EP','GL','CN','RT','UB','HJ'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Swarm avatars (17 Nov): Inner Hive founders at the centre, example heroes around them
-  const coreImgs = ["/img/avatars/core-1.jpg", "/img/avatars/core-2.jpg", "/img/avatars/core-3.jpg", "/img/avatars/core-4.jpg", "/img/avatars/core-5.jpg", "/img/avatars/core-6.jpg", "/img/avatars/core-7.jpg"].map(src => { const im = new Image(); im.src = src; return im; });
-  const fillImgs = ["/img/avatars/member-1.jpg", "/img/avatars/member-2.jpg", "/img/avatars/member-3.jpg", "/img/avatars/member-4.jpg", "/img/avatars/member-5.jpg", "/img/avatars/member-6.jpg", "/img/avatars/member-7.jpg", "/img/avatars/member-8.jpg", "/img/avatars/member-9.jpg", "/img/avatars/member-10.jpg", "/img/avatars/member-11.jpg"].map(src => { const im = new Image(); im.src = src; return im; });
+  const coreImgs = ["/img/avatars/core-1.jpg", "/img/avatars/core-2.jpg", "/img/avatars/core-3.jpg", "/img/avatars/core-4.jpg", "/img/avatars/core-5.jpg", "/img/avatars/core-6.jpg", "/img/avatars/core-7.jpg"].map(src => { const im = new Image(); im.src = base + src; return im; });
+  const fillImgs = ["/img/avatars/member-1.jpg", "/img/avatars/member-2.jpg", "/img/avatars/member-3.jpg", "/img/avatars/member-4.jpg", "/img/avatars/member-5.jpg", "/img/avatars/member-6.jpg", "/img/avatars/member-7.jpg", "/img/avatars/member-8.jpg", "/img/avatars/member-9.jpg", "/img/avatars/member-10.jpg", "/img/avatars/member-11.jpg"].map(src => { const im = new Image(); im.src = base + src; return im; });
   const avatarFor = (i, proj) => { if (proj) { if (i===0) return null; if (i<=6) return {img:coreImgs[i],core:true}; if (i===7) return {img:coreImgs[0],core:true}; return {img:fillImgs[((i-8)*4)%fillImgs.length],core:false}; } if (i<=6) return {img:coreImgs[i],core:true}; return {img:fillImgs[((i-7)*4)%fillImgs.length],core:false}; };
 
   // ---------- Swarm ----------

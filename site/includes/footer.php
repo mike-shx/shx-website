@@ -3,7 +3,7 @@
 <section class="cta band">
   <div class="wrap" style="padding-block:56px">
     <h2>Got a project, or <em>looking for your people</em>?</h2>
-    <div class="doors"><a class="btn solid" href="/project/">Bring a project</a><a class="btn line" href="/join/">Join the hive</a></div>
+    <div class="doors"><a class="btn solid" href="<?= $base ?>/project/">Bring a project</a><a class="btn line" href="<?= $base ?>/join/">Join the hive</a></div>
   </div>
 </section>
 <?php endif; ?>
@@ -11,8 +11,8 @@
 
 <footer class="band">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="SkillsHiveX home">
-      <img class="logo" src="/img/logo.png" alt="SkillsHiveX" width="355" height="171">
+    <a class="brand" href="<?= $base ?>/" aria-label="SkillsHiveX home">
+      <img class="logo" src="<?= $base ?>/img/logo.png" alt="SkillsHiveX" width="355" height="171">
     </a>
     <small>Prototype V3 · 19 Nov 2026 · Images, avatars and case studies are placeholders</small>
   </div>
@@ -20,6 +20,6 @@
 
 <button class="review-toggle" id="reviewBtn" aria-pressed="false">Show review notes</button>
 
-<script src="/js/site.js"></script>
+<script src="<?= $base ?>/js/site.js"></script>
 
 </body></html>
