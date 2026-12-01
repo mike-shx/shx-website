@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Turns the PHP pages in site/ into plain HTML.
+#
+#   build/build.sh <output folder> <base address> <noindex: 0 or 1>
+#
+# GitHub Pages preview:  build/build.sh _build/preview /shx-website 1
+# ICUK (go-live zip):    build/build.sh _build/icuk "" 0
+#
+# Keeps the folder addresses (/project/index.html and so on) and copies css/, js/ and img/.
+# With noindex on, every page gets a robots noindex tag and a robots.txt that blocks everything is added.
+# Needs PHP on the command line. Run from anywhere; paths are worked out from this file.
+set -euo pipefail
+
+if [ $# -ne 3 ]; then
+  echo "Usage: $0 <output folder> <base address> <noindex: 0 or 1>" >&2
+  exit 2
+fi
+
+out=$1
+base=${2%/}
+noindex=$3
+root=$(cd "$(dirname "$0")/.." && pwd)
+site="$root/site"
+
+case $noindex in 0|1) ;; *) echo "noindex must be 0 or 1" >&2; exit 2 ;; esac
+
+rm -rf "$out"
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
+
+export SHX_BASE=$base
+export SHX_NOINDEX=$noindex
+
+# Every page is site/index.php or site/<folder>/index.php (site/includes holds the shared parts, not pages).
+pages=$(cd "$site" && ls index.php */index.php | grep -v '^includes/')
+for page in $pages; do
+  dir=$(dirname "$page")
+  mkdir -p "$out/$dir"
+  # Any PHP notice or warning fails the build rather than ending up in the HTML.
+  if ! php -n -d error_reporting=E_ALL -d display_errors=stderr "$site/$page" > "$out/$dir/index.html" 2> "$out/.php-errors"; then
+    cat "$out/.php-errors" >&2; echo "PHP failed on $page" >&2; exit 1
+  fi
+  if [ -s "$out/.php-errors" ]; then
+    cat "$out/.php-errors" >&2; echo "PHP warnings on $page" >&2; exit 1
+  fi
+  echo "built $dir/index.html"
+done
+rm -f "$out/.php-errors"
+
+cp -R "$site/css" "$site/js" "$site/img" "$out/"
+
+if [ "$noindex" = 1 ]; then
+  printf 'User-agent: *\nDisallow: /\n' > "$out/robots.txt"
+fi
+
+# Safety checks: with a base address set, no root path may be left without it.
+if [ -n "$base" ]; then
+  if grep -rnE '(href|src)="/' "$out" --include=index.html | grep -vE "(href|src)=\"$base/"; then
+    echo "Found root paths without the base address (above)" >&2; exit 1
+  fi
+fi
+# The noindex tag must be on every page of a preview build and on none of an ICUK build.
+tagged=$({ grep -rl 'name="robots" content="noindex' "$out" --include=index.html || true; } | wc -l)
+total=$(echo "$pages" | wc -w)
+if [ "$noindex" = 1 ] && [ "$tagged" -ne "$total" ]; then echo "noindex missing from some pages" >&2; exit 1; fi
+if [ "$noindex" = 0 ] && [ "$tagged" -ne 0 ]; then echo "noindex found in a build that must not have it" >&2; exit 1; fi
+
+echo "Done: $total pages in $out (base '${base}', noindex $noindex)"

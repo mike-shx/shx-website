@@ -1,0 +1,62 @@
+name: Preview on GitHub Pages
+
+# Temporary review site while ICUK uploads are on hold.
+# Each push to staging builds the PHP pages into plain HTML and publishes them to
+# https://mike-shx.github.io/shx-website/ (noindex, robots.txt blocks everything).
+# The same run also builds the ICUK version (no base address, no noindex) and attaches it
+# as shx-site-icuk.zip for the manual upload at go-live.
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: preview-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Check PHP is available
+        run: php --version
+
+      - name: Build the preview (base /shx-website, noindex)
+        run: bash build/build.sh _build/preview /shx-website 1
+
+      - name: Build the ICUK version (no base address, no noindex)
+        run: bash build/build.sh _build/icuk "" 0
+
+      - name: Keep the ICUK version as a zip for go-live
+        uses: actions/upload-artifact@v4
+        with:
+          name: shx-site-icuk
+          path: _build/icuk/
+          retention-days: 30
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the preview for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/preview/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
