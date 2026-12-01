@@ -1,8 +1,8 @@
 name: Deploy to staging
 
+# Manual only (Actions tab > Deploy to staging > Run workflow) while ICUK uploads are on hold.
+# Pushes to staging update the GitHub Pages preview instead (preview-pages.yml).
 on:
-  push:
-    branches: [staging]
   workflow_dispatch:
 
 concurrency: deploy-staging
