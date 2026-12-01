@@ -1,6 +1,7 @@
 <?php
 $page  = 'case-studies';
-$title = 'SkillsHiveX Site V3';
+$title = 'Case studies | SkillsHiveX';
+$description = 'How SkillsHiveX pop-up teams work across skills, sectors and project sizes. Each story covers the situation, problem, solution, outcome and what we learned.';
 require __DIR__ . '/../includes/header.php';
 ?>
 <!-- ================= CASE STUDIES ================= -->

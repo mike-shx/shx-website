@@ -1,6 +1,7 @@
 <?php
 $page  = 'how-it-works';
-$title = 'SkillsHiveX Site V3';
+$title = 'How it works | SkillsHiveX';
+$description = 'How SkillsHiveX projects move from idea to opportunity to collaboration. Project holders keep their client relationship; members choose how they take part.';
 require __DIR__ . '/../includes/header.php';
 ?>
 <!-- ================= HOW IT WORKS ================= -->

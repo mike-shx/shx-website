@@ -1,6 +1,7 @@
 <?php
 $page  = 'project';
-$title = 'SkillsHiveX Site V3';
+$title = 'Bring a project | SkillsHiveX';
+$description = "Tell us what's stuck. We'll introduce a small pop-up team of trusted collaborators, agree a fixed scope and work towards your next measurable success.";
 require __DIR__ . '/../includes/header.php';
 ?>
 <!-- ================= BRING A PROJECT ================= -->

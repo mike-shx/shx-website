@@ -1,6 +1,7 @@
 <?php
 $page  = 'our-story';
-$title = 'SkillsHiveX Site V3';
+$title = 'Our story | SkillsHiveX';
+$description = 'From a question at a Royal Mail leaving do to fifteen years of pop-up teams: the graphic-novel story of how SkillsHiveX began, and the manifesto we work by.';
 require __DIR__ . '/../includes/header.php';
 ?>
 <!-- ================= ABOUT ================= -->

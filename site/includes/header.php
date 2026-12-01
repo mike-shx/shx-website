@@ -1,7 +1,8 @@
 <?php
 // Shared top of every page. Each page sets $page (and $title) before including this.
 $page  = $page ?? '';
-$title = $title ?? 'SkillsHiveX Site V3';
+$title = $title ?? 'SkillsHiveX';
+$description = $description ?? '';
 
 // Base address put in front of every link, image, CSS and JS path. Empty on ICUK, so addresses stay as /project/ etc.
 // The GitHub Pages preview build sets SHX_BASE=/shx-website (see build/build.sh).
@@ -18,6 +19,9 @@ $noindex = getenv('SHX_NOINDEX') === '1';
 <meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
 <title><?= htmlspecialchars($title) ?></title>
+<?php if ($description !== ''): ?>
+<meta name="description" content="<?= htmlspecialchars($description) ?>">
+<?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
 <link rel="stylesheet" href="<?= $base ?>/css/site.css">

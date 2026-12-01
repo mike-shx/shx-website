@@ -1,6 +1,7 @@
 <?php
 $page  = 'join';
-$title = 'SkillsHiveX Site V3';
+$title = 'Join the hive | SkillsHiveX';
+$description = 'Independent, not alone. Join solopreneurs who form pop-up teams, think out loud together and share in success. It starts with a 25-minute conversation.';
 require __DIR__ . '/../includes/header.php';
 ?>
 <!-- ================= JOIN ================= -->

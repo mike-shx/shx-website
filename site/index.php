@@ -1,6 +1,7 @@
 <?php
 $page  = 'home';
-$title = 'SkillsHiveX Site V3';
+$title = 'SkillsHiveX | Pop-up teams of experienced independents';
+$description = 'A UK community of experienced independents who form pop-up teams around your project. Right people, right work, right time. How can we help you get there?';
 require __DIR__ . '/includes/header.php';
 ?>
 <!-- ================= HOME ================= -->
