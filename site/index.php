@@ -33,12 +33,17 @@ require __DIR__ . '/includes/header.php';
         <h2>Highly skilled super-heroes who trade on <em>trust, quality and reputation</em>.</h2>
         <p class="muted">Watch this short video for a few words from our founder.</p>
       </div>
-      <a class="video" href="https://youtu.be/E0eBn5flp7k" target="_blank" rel="noopener" aria-label="Watch the founder video on YouTube (opens in a new tab)" data-note="Real video. The prototype host blocks embedded players, so this opens YouTube in a new tab. On the live site, embed it here: youtube-nocookie.com/embed/E0eBn5flp7k">
-        <span class="tag">A few words from our founder</span>
-        <span class="yt">Watch on YouTube ↗</span>
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#1a1204"/></svg></span>
-        <div class="vox"><span>"Conversations that turn ideas into income"</span><span>"I found my tribe"</span></div>
-      </a>
+      <div class="video-wrap">
+        <!-- Click to play: nothing loads from YouTube until someone presses play (site.js swaps in a youtube-nocookie.com player).
+             Without JavaScript, both links simply open the video on YouTube. -->
+        <div class="video" data-yt="E0eBn5flp7k" data-yt-title="SkillsHiveX founder video: a few words from Mike about the hive" data-note="Real video, embedded with click to play (1 Dec). The thumbnail is self-hosted, so nothing loads from YouTube until someone presses play; the player then uses the privacy-enhanced youtube-nocookie.com address">
+          <img class="thumb" src="<?= $base ?>/img/video/founder.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="tag">A few words from our founder</span>
+          <a class="yt" href="https://youtu.be/E0eBn5flp7k" target="_blank" rel="noopener">Watch on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a class="play" href="https://youtu.be/E0eBn5flp7k" target="_blank" rel="noopener" aria-label="Play video: a few words from our founder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#1a1204"/></svg></a>
+          <div class="vox"><span>"Conversations that turn ideas into income"</span><span>"I found my tribe"</span></div>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -251,6 +251,28 @@
     gnBox.addEventListener('click',e=>{ if(e.target===gnBox) shut(); });
     addEventListener('keydown',e=>{ if(e.key==='Escape' && !gnBox.hidden) shut(); });
   }
+  // ---------- Founder video: click to play ----------
+  // Nothing loads from YouTube until the play button is pressed; then the thumbnail is swapped
+  // for a privacy-enhanced (youtube-nocookie.com) player. Ctrl/Cmd/Shift/middle-click still open YouTube.
+  document.querySelectorAll('.video[data-yt]').forEach(v=>{
+    const play=v.querySelector('a.play');
+    if(!play) return;
+    play.addEventListener('click',e=>{
+      if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.dataset.yt)+'?autoplay=1&rel=0';
+      f.title=v.dataset.ytTitle||'Video';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen=true;
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      const yt=v.querySelector('a.yt');
+      if(yt) v.after(yt);
+      v.querySelectorAll('.thumb,.play,.tag,.vox').forEach(n=>n.remove());
+      v.appendChild(f);
+      f.focus();
+    });
+  });
   // ---------- Review notes ----------
   const rb=document.getElementById('reviewBtn');
   rb.addEventListener('click',()=>{ const on=document.body.classList.toggle('review'); rb.setAttribute('aria-pressed',on); rb.textContent=on?'Hide review notes':'Show review notes'; });
