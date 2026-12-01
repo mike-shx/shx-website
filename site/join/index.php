@@ -22,7 +22,7 @@ require __DIR__ . '/../includes/header.php';
   </section>
   <section class="blk band" style="padding-top:24px">
     <div class="wrap">
-      <div class="stack" data-note="Community glimpse only. Individual profiles stay inside the community">
+      <div class="stack">
         <span class="eyebrow">Inside the hive</span>
         <h2>Who's in the hive</h2>
         <p class="muted">Strategists, makers, lawyers, sellers, operators. Members meet regularly inside the community, after onboarding.</p>
@@ -46,7 +46,7 @@ require __DIR__ . '/../includes/header.php';
         </ul>
       </div>
       <div>
-        <form class="f" id="joinForm" novalidate data-note="V3: cut to three questions. Everything else is covered in the onboarding call">
+        <form class="f" id="joinForm" novalidate>
           <fieldset>
             <legend>The basics</legend>
             <div class="row2">
@@ -65,7 +65,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="done" id="joinDone" hidden>
           <h3>Welcome to the hive.</h3>
           <p class="muted">Choose a time slot from the calendar, we can't wait to meet you!</p>
-          <div class="slots" id="slots" data-note="Mock slot picker. On the live site this is the real booking calendar (e.g. GoHighLevel or Calendly)"></div>
+          <div class="slots" id="slots"></div>
           <div><button class="btn solid" type="button" id="slotBook" disabled>Book this slot</button></div>
           <p class="muted" id="slotDone" hidden></p>
         </div>

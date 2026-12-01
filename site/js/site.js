@@ -273,7 +273,4 @@
       f.focus();
     });
   });
-  // ---------- Review notes ----------
-  const rb=document.getElementById('reviewBtn');
-  rb.addEventListener('click',()=>{ const on=document.body.classList.toggle('review'); rb.setAttribute('aria-pressed',on); rb.textContent=on?'Hide review notes':'Show review notes'; });
 })();

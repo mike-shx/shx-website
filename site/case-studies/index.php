@@ -22,7 +22,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </section>
   <section class="blk band" style="padding-top:8px">
-    <div class="wrap"><div class="cards" id="allCases" data-note="Fictitious placeholders in the five-part format. Replace with real member projects"></div></div>
+    <div class="wrap"><div class="cards" id="allCases"></div></div>
   </section>
 </div>
 

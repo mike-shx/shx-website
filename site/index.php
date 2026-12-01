@@ -20,7 +20,7 @@ require __DIR__ . '/includes/header.php';
           <a class="btn line" href="<?= $base ?>/join/">Join the hive</a>
         </div>
       </div>
-      <div class="swarm-panel" data-note="Swarm runs full width behind the copy and gathers here. Centre: Mike and the six Inner Hive founders (Alan replaced Ollie, 25 Nov) (amber rings). Outer rings: example heroes, repeated, until more members have avatars. V2: hover over an avatar to enlarge it (tap on mobile). Later: reveal first names and primary skills">
+      <div class="swarm-panel">
         <div class="swarm-cap"><span>Meet the hive</span><span>Inner Hive founders at the centre</span></div>
       </div>
     </div>
@@ -36,7 +36,7 @@ require __DIR__ . '/includes/header.php';
       <div class="video-wrap">
         <!-- Click to play: nothing loads from YouTube until someone presses play (site.js swaps in a youtube-nocookie.com player).
              Without JavaScript, both links simply open the video on YouTube. -->
-        <div class="video" data-yt="E0eBn5flp7k" data-yt-title="SkillsHiveX founder video: a few words from Mike about the hive" data-note="Real video, embedded with click to play (1 Dec). The thumbnail is self-hosted, so nothing loads from YouTube until someone presses play; the player then uses the privacy-enhanced youtube-nocookie.com address">
+        <div class="video" data-yt="E0eBn5flp7k" data-yt-title="SkillsHiveX founder video: a few words from Mike about the hive">
           <img class="thumb" src="<?= $base ?>/img/video/founder.jpg" alt="" width="1280" height="720" loading="lazy">
           <span class="tag">A few words from our founder</span>
           <a class="yt" href="https://youtu.be/E0eBn5flp7k" target="_blank" rel="noopener">Watch on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
@@ -49,7 +49,7 @@ require __DIR__ . '/includes/header.php';
 
   <section class="blk band">
     <div class="wrap">
-      <div class="explain-box" data-note="Written version of the video, so search engines and AI tools can read it. Moved into its own section after 22 Oct review so it doesn't compete with the video">
+      <div class="explain-box">
         <span class="eyebrow">In short</span>
       <div class="explain">
         <div><strong>One brief, one team</strong><p class="muted">You describe the job. We gather independents whose skills fit it, often people who have worked together before, and agree a fixed scope.</p></div>
@@ -62,7 +62,7 @@ require __DIR__ . '/includes/header.php';
 
   <section class="blk alt band">
     <div class="wrap">
-      <div class="stack" data-note="Community glimpse only. Individual profiles stay inside the community">
+      <div class="stack">
         <span class="eyebrow">Inside the hive</span>
         <h2>Who's in the hive</h2>
         <p class="muted">Strategists, makers, lawyers, sellers, operators. Members meet regularly inside the community, after onboarding.</p>
@@ -87,7 +87,7 @@ require __DIR__ . '/includes/header.php';
 
   <section class="blk alt band">
     <div class="wrap">
-      <div class="quote" data-note="Placeholder wording. Swap in Steph's actual quote from the earlier prototype">
+      <div class="quote">
         <span class="mark" aria-hidden="true">"</span>
         <div>
           <blockquote>It felt less like hiring a supplier and more like borrowing a team who already trusted each other.</blockquote>
@@ -103,7 +103,7 @@ require __DIR__ . '/includes/header.php';
         <span class="eyebrow">How it works</span>
         <h2>Most projects start as a conversation.</h2>
       </div>
-      <div class="journey grow" id="homeJourney" data-note="V2: hover over a hexagon and its step word expands"></div>
+      <div class="journey grow" id="homeJourney"></div>
     </div>
   </section>
 

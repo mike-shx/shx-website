@@ -1,4 +1,4 @@
-<?php // Shared bottom of every page: closing banner, footer, review-notes button and the site script ?>
+<?php // Shared bottom of every page: closing banner, footer and the site script ?>
 <?php if ($page !== 'how-it-works'): // this banner was hidden on How it works ?>
 <section class="cta band">
   <div class="wrap" style="padding-block:56px">
@@ -17,8 +17,6 @@
     <small>Prototype V3 · 19 Nov 2026 · Images, avatars and case studies are placeholders</small>
   </div>
 </footer>
-
-<button class="review-toggle" id="reviewBtn" aria-pressed="false">Show review notes</button>
 
 <script src="<?= $base ?>/js/site.js"></script>
 

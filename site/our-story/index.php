@@ -19,7 +19,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="doors"><button class="btn line" type="button" id="gnOpen">View the full page</button></div>
       </div>
       <p class="gn-hint muted">Swipe each strip sideways to read every panel.</p>
-      <figure class="gn-ch" id="gn-c1" data-note="Artwork updated 1 Dec: panel 3 now matches the text">
+      <figure class="gn-ch" id="gn-c1">
         <figcaption class="sr"><span class="eyebrow">Chapter 1</span><b>The Maverick</b><span class="muted">An entrepreneurial mindset. A willingness to say yes. Until everything changed.</span></figcaption>
         <div class="gn-scroll" tabindex="0" role="region" aria-label="Chapter 1 comic strip, scroll sideways on small screens">
           <img src="<?= $base ?>/img/story/chapter-1.jpg" width="1122" height="310" alt="Chapter 1, The Maverick: comic panels 1 to 3. Panel 1, 13 years of saying yes. Panel 2, The restructure. Panel 3, The leaving drinks question." loading="lazy">
@@ -31,7 +31,7 @@ require __DIR__ . '/../includes/header.php';
           <img src="<?= $base ?>/img/story/chapter-2.jpg" width="1122" height="278" alt="Chapter 2, The First Hive: comic panels 4 to 6. Panel 4, The 2010 platform. Panel 5, A £20–30k investment. Panel 6, Rethink and keep going." loading="lazy">
         </div>
       </figure>
-      <figure class="gn-ch" id="gn-c3" data-note="Artwork updated 1 Dec: University of Greenwich, Alan's MBA, The Swarm, Slenky and Sony, BAFTA nominee">
+      <figure class="gn-ch" id="gn-c3">
         <figcaption class="sr"><span class="eyebrow">Chapter 3</span><b>Assembling the Team</b><span class="muted">The right people. Real opportunities. A growing movement.</span></figcaption>
         <div class="gn-scroll" tabindex="0" role="region" aria-label="Chapter 3 comic strip, scroll sideways on small screens">
           <img src="<?= $base ?>/img/story/chapter-3.jpg" width="1122" height="308" alt="Chapter 3, Assembling the Team: comic panels 7 to 11. Panel 7, University of Greenwich. Panel 8, Alan joins. Panel 9, The Swarm. Panel 10, Take Your Shot (with Slenky and Sony). Panel 11, A BAFTA nominee." loading="lazy">
@@ -65,7 +65,7 @@ require __DIR__ . '/../includes/header.php';
         <div><strong><em>Learn</em></strong><p class="muted">Every project ends with an honest retrospective.</p></div>
         <div><strong><em>Integrate</em></strong><p class="muted">Feed what we learn back into how the hive works.</p></div>
       </div>
-      <p class="muted" data-note="Link to full manifesto and communication guide once published">The full manifesto and communication guide are available to members.</p>
+      <p class="muted">The full manifesto and communication guide are available to members.</p>
     </div>
   </section>
 </div>

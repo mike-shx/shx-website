@@ -14,7 +14,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </section>
   <section class="blk band" style="padding-top:24px">
-    <div class="wrap"><div class="journey grow" id="howJourney" data-note="V3: hover over a hexagon and its step word expands, as on the home page"></div></div>
+    <div class="wrap"><div class="journey grow" id="howJourney"></div></div>
   </section>
   <section class="blk alt band">
     <div class="wrap two">
@@ -34,7 +34,7 @@ require __DIR__ . '/../includes/header.php';
   </section>
   <section class="blk band">
     <div class="wrap">
-      <div class="stack" data-note="V3: replaces the closing &quot;Got a project&quot; banner on this page only">
+      <div class="stack">
         <span class="eyebrow">Inside the hive</span>
         <h2>Who's in the hive</h2>
         <p class="muted">Strategists, makers, lawyers, sellers, operators. Members meet regularly inside the community, after onboarding.</p>

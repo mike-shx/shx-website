@@ -20,7 +20,7 @@ require __DIR__ . '/../includes/header.php';
         </ul>
         <div class="doors"><a class="btn solid" href="#brief" data-jump="brief">Describe your project</a></div>
       </div>
-      <div class="swarm-panel" data-note="Same swarm, re-used: here it forms around a 'project' hex">
+      <div class="swarm-panel">
         <div class="swarm-cap"><span>Your project, your team</span><span>Inner Hive founders closest in</span></div>
       </div>
     </div>
