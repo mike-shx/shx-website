@@ -19,7 +19,14 @@
  *   2. Required fields, allowed options and length caps. If these fail, the reply is an error
  *      and the site asks the visitor to email instead.
  *   3. The rate cap, to protect the daily email allowance. Over the cap, the reply is an error.
- *   4. Adds a row to the form's tab (created with headers if missing) and emails the alert.
+ *   4. Adds a row to the form's tab and emails the alert.
+ *
+ * The Sheet has two tabs, named exactly "Projects" and "Join", with these header rows (row 1),
+ * in this order. The script checks row 1 before writing and refuses to write if it doesn't match,
+ * so a renamed or moved column can never put data in the wrong place.
+ *   Projects: Received (UK time) | Name | Email | Organisation | What needs doing | When | Budget |
+ *             How they heard | Sent from
+ *   Join:     Received (UK time) | Name | Email | LinkedIn | LinkedIn permission | Sent from
  */
 
 var WINDOW_MINUTES = 10;
@@ -27,7 +34,10 @@ var MIN_SECONDS = 3;
 var MAX_LINKS = 2;
 var TIME_ZONE = 'Europe/London';
 
-// The two forms. Option values are short codes sent by the site; the Sheet and email show the labels.
+// The two forms. Each field's label is its column header, in column order (after "Received (UK time)",
+// before "Sent from"). Option values are short codes sent by the site; the Sheet and email show the labels.
+var FIRST_COLUMN = 'Received (UK time)';
+var LAST_COLUMN = 'Sent from';
 var FORMS = {
   project: {
     tab: 'Projects',
@@ -51,7 +61,7 @@ var FORMS = {
       { key: 'name', label: 'Name', required: true, max: 100 },
       { key: 'email', label: 'Email', required: true, max: 254, email: true },
       { key: 'linkedin', label: 'LinkedIn', required: true, max: 300 },
-      { key: 'linkedin_ok', label: 'May we look at their LinkedIn profile?', required: true, options: {
+      { key: 'linkedin_ok', label: 'LinkedIn permission', required: true, options: {
         yes: 'Yes, use my profile to get a picture of my skills', no: "No, I'll tell you myself" } }
     ]
   }
@@ -92,9 +102,15 @@ function doPost(e) {
         console.warn('Rate limit reached; submission not saved');
         return reply_({ ok: false, error: 'busy' });
       }
+      var ss = SpreadsheetApp.openById(sheetId);
+      var tab = checkTab_(ss, form);
+      if (!tab.sheet) {
+        console.error(tab.problem);
+        return reply_({ ok: false, error: 'setup' });
+      }
       var page = clean_(p.page, 300);
-      var sheet = saveRow_(sheetId, form, values, page);
-      sendAlert_(alertEmail, form, values, page, sheet.getParent().getUrl() + '#gid=' + sheet.getSheetId());
+      saveRow_(tab.sheet, values, page);
+      sendAlert_(alertEmail, form, values, page, ss.getUrl() + '#gid=' + tab.sheet.getSheetId());
       countSubmission_(props);
     } finally {
       lock.releaseLock();
@@ -176,24 +192,33 @@ function dayCount_(props) {
   return { date: today, count: parts[0] === today ? (parseInt(parts[1], 10) || 0) : 0 };
 }
 
-/** Adds the row to the form's tab, creating the tab and its header row if needed. */
-function saveRow_(sheetId, form, values, page) {
-  var sheet = ensureTab_(SpreadsheetApp.openById(sheetId), form);
-  var received = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
-  sheet.appendRow([received].concat(values.map(asText_), [asText_(page)]));
-  return sheet;
+/** The header row a form's tab must have, in order. */
+function headersFor_(form) {
+  return [FIRST_COLUMN].concat(form.fields.map(function (f) { return f.label; }), [LAST_COLUMN]);
 }
 
-/** Returns the form's tab, creating it with a bold, frozen header row if it's missing or empty. */
-function ensureTab_(ss, form) {
-  var sheet = ss.getSheetByName(form.tab) || ss.insertSheet(form.tab);
-  if (sheet.getLastRow() === 0) {
-    var headers = ['Received (UK time)'].concat(form.fields.map(function (f) { return f.label; }), ['Sent from']);
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
-    sheet.setFrozenRows(1);
+/**
+ * Finds the form's tab and checks its header row. Returns { sheet } or { problem } (a plain-English
+ * description). Extra columns after "Sent from" (for your own notes) are fine.
+ */
+function checkTab_(ss, form) {
+  var sheet = ss.getSheetByName(form.tab);
+  if (!sheet) return { problem: 'There is no tab named "' + form.tab + '" in the Sheet.' };
+  var expected = headersFor_(form);
+  var found = sheet.getRange(1, 1, 1, expected.length).getDisplayValues()[0].map(function (h) { return String(h).trim(); });
+  for (var i = 0; i < expected.length; i++) {
+    if (found[i] !== expected[i]) {
+      return { problem: 'The "' + form.tab + '" tab\'s header row doesn\'t match. Column ' + (i + 1) +
+        ' should be "' + expected[i] + '" but is "' + found[i] + '". Expected, in order: ' + expected.join(' | ') };
+    }
   }
-  return sheet;
+  return { sheet: sheet };
+}
+
+/** Adds the row to the tab, in the header row's column order. */
+function saveRow_(sheet, values, page) {
+  var received = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
+  sheet.appendRow([received].concat(values.map(asText_), [asText_(page)]));
 }
 
 /** Plain-text alert. Replying to it goes straight to the person who filled in the form. */
@@ -217,7 +242,7 @@ function reply_(obj) {
 
 /**
  * Run this once from the editor (select testSetup, then Run). It asks for the permissions the
- * script needs, checks the Script Properties, creates both tabs with their headers, and sends a
+ * script needs, checks the Script Properties, checks both tabs and their header rows, and sends a
  * test alert to ALERT_EMAIL. It doesn't add any rows or count towards the rate cap.
  */
 function testSetup() {
@@ -227,13 +252,16 @@ function testSetup() {
   if (!sheetId) throw new Error('Set SHEET_ID in Project Settings → Script Properties first.');
   if (!alertEmail) throw new Error('Set ALERT_EMAIL in Project Settings → Script Properties first.');
   var ss = SpreadsheetApp.openById(sheetId);
-  Object.keys(FORMS).forEach(function (k) { ensureTab_(ss, FORMS[k]); });
+  Object.keys(FORMS).forEach(function (k) {
+    var tab = checkTab_(ss, FORMS[k]);
+    if (!tab.sheet) throw new Error(tab.problem);
+  });
   MailApp.sendEmail({
     to: alertEmail,
     subject: 'SkillsHiveX forms: setup test',
     body: 'The forms script can write to "' + ss.getName() + '" and send alerts to this address.\n\n' + ss.getUrl(),
     name: 'SkillsHiveX website'
   });
-  console.log('All set: tabs ready in "' + ss.getName() + '", test alert sent to ' + alertEmail +
+  console.log('All set: both tabs and header rows match in "' + ss.getName() + '", test alert sent to ' + alertEmail +
     '. Emails left today: ' + MailApp.getRemainingDailyQuota());
 }

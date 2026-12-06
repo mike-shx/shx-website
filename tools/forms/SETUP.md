@@ -4,15 +4,21 @@ The "Bring a project" and "Join the hive" forms send each submission to a small 
 
 The script is [`Code.gs`](Code.gs) in this folder. It holds no addresses or IDs, because this repository is public. You add those as Script Properties in step 3.
 
-## 1. Create the Sheet
+## 1. The Sheet
 
-1. Go to [sheets.new](https://sheets.new) to create a blank Google Sheet.
-2. Name it, for example, **SHX website form submissions**.
-3. Leave it private. Anyone you share it with can see every submission, so share it only with the people who answer enquiries.
-4. Copy the Sheet's ID from its address. It's the long code between `/d/` and `/edit`:
-   `https://docs.google.com/spreadsheets/d/`**`THIS-PART`**`/edit`
+The Sheet lives in the SHX Google account. It needs two tabs, named exactly **Projects** and **Join**, with these headings in row 1, in this order:
 
-You don't need to add tabs or headings: the script creates a **Projects** tab and a **Join** tab, with headings, in step 5. You can delete the empty "Sheet1" afterwards.
+| Tab | Row 1, from column A |
+|---|---|
+| **Projects** | Received (UK time) · Name · Email · Organisation · What needs doing · When · Budget · How they heard · Sent from |
+| **Join** | Received (UK time) · Name · Email · LinkedIn · LinkedIn permission · Sent from |
+
+- The script checks row 1 before every write. If a heading is renamed or moved, it saves nothing, emails nothing, and asks the visitor to email instead. That way data never lands in the wrong column.
+- You can add your own columns (for example "Status" or "Notes") **after** "Sent from".
+- Keep the Sheet private. Anyone you share it with can see every submission, so share it only with the people who answer enquiries.
+
+Copy the Sheet's ID from its address. It's the long code between `/d/` and `/edit`:
+`https://docs.google.com/spreadsheets/d/`**`THIS-PART`**`/edit`
 
 ## 2. Add the script
 
@@ -51,11 +57,11 @@ Later you'll also see `_rate_recent` and `_rate_day` there. The script keeps its
    - send email as you (the alerts)
 4. If you see "Google hasn't verified this app": that's normal for your own script. Click **Advanced**, then **Go to SHX website forms (unsafe)**. It's your own code in your own account.
 
-When it finishes, the log at the bottom says "All set". Check that:
-- the Sheet now has **Projects** and **Join** tabs with headings
-- a "SkillsHiveX forms: setup test" email arrived at `ALERT_EMAIL`
+When it finishes, the log at the bottom says "All set: both tabs and header rows match". Check that a "SkillsHiveX forms: setup test" email arrived at `ALERT_EMAIL`. testSetup doesn't add any rows.
 
-If it shows an error about `SHEET_ID` or `ALERT_EMAIL`, check step 3.
+If it stops with an error instead:
+- **About `SHEET_ID` or `ALERT_EMAIL`:** check step 3.
+- **About a tab or a header row:** the error names the tab, the column and what it expected, for example *Column 5 should be "LinkedIn permission" but is "…"*. Fix that heading in the Sheet (see step 1) and run testSetup again.
 
 ## 5. Deploy it as a web app
 
