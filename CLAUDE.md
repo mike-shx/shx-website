@@ -15,7 +15,8 @@ Temporary review site while ICUK uploads are on hold (public, noindex): https://
 - `.github/workflows/preview-pages.yml` – runs on each push to `staging`: publishes the preview build (base `/shx-website`, noindex tag, `robots.txt`) to GitHub Pages, and attaches the ICUK build (no base, no noindex) to the run as `shx-site-icuk.zip` for the manual upload at go-live. Noindex and `robots.txt` must never go into the ICUK build.
 - `.github/workflows/deploy-staging.yml` – FTP upload of `site/` to ICUK staging. Manual only (Actions → Deploy to staging → Run workflow) while ICUK uploads are on hold; plain FTP (ICUK doesn't support FTPS), waiting on an ICUK ticket. There is no live-site deploy yet. Don't change workflows without Mike's OK.
 - GitHub settings this relies on: Pages source is "GitHub Actions", and the `github-pages` environment allows the `staging` branch.
-- `CLAUDE.md`, `README.md`, `.gitignore`, `.gitattributes`, `build/` – repo files, never uploaded.
+- Forms: the project and join forms POST to a Google Apps Script web app (`tools/forms/Code.gs`, deployed by Mike from the SHX Google account; setup in `tools/forms/SETUP.md`). It writes to the "Projects" and "Join" tabs of a Google Sheet and emails an alert. The web app address and the contact email are set once in `site/includes/header.php` (`$forms_url`, `$contact_email`). Field names, option codes and length caps in the forms must match `FORMS` in Code.gs; the Sheet's header rows must match the field labels in order. After changing Code.gs, Mike pastes it into Apps Script and publishes a new version of the same deployment (the address stays the same). Never put the Sheet ID or alert address in the repo: they are Script Properties.
+- `CLAUDE.md`, `README.md`, `.gitignore`, `.gitattributes`, `build/`, `tools/` – repo files, never uploaded.
 
 ## Branches and publishing (most important)
 - Always work on the `staging` branch. Never commit to or push `main`.
@@ -41,7 +42,7 @@ SHX sounds like a practical, generous collaborator: human, useful, curious and q
 - UK English spelling.
 
 ## Known issues to fix before go-live
-1. The forms don't send anything. Agreed for V1: submissions go through Google Workspace into a Google Sheet, with email alerts.
+1. Forms: connected (Dec 2026) to a Google Sheet with email alerts. Still to do: the privacy page and the privacy line under each form (drafts need Mike's approval).
 2. The booking calendar is a mock. Agreed for V1: replace it with a Google Calendar appointment schedule.
 3. The review notes are visible to visitors. Remove them from the public page.
 4. The case studies are fictitious placeholders. Agreed for V1: replace them with the standardised case studies.

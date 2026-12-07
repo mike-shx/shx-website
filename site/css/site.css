@@ -273,6 +273,8 @@ footer small{color:var(--smoke)}
 @media (max-width:760px){.gn-box img{width:1122px}}
 .gn-close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));z-index:91;background:var(--paper);color:var(--ink);border:none;border-radius:999px;padding:10px 18px;font:600 .95rem var(--body);cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Form spam trap: kept off-screen (not display:none, which some bots skip) and out of the tab order */
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ribbon .track{animation:none}.btn{transition:none}}
 
 /* In-page jumps (e.g. "Describe your project") scroll smoothly, as the old page switcher did */

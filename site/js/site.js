@@ -229,18 +229,49 @@
     box.addEventListener('click',e=>{ const b=e.target.closest('button.slot'); if(!b) return; box.querySelectorAll('button.slot').forEach(x=>x.setAttribute('aria-pressed',x===b)); pick=b.dataset.v; book.disabled=false; });
     book.addEventListener('click',()=>{ if(!pick) return; box.hidden=true; book.hidden=true; done.hidden=false; done.innerHTML=`<b style="color:var(--paper)">You're booked in for ${pick}.</b> Your Discord invite follows. (Prototype: nothing has been booked.)`; });
   })();
-  function wire(formId,errId,doneId){
+  // ---------- Forms: send to the Apps Script web app (tools/forms/Code.gs) ----------
+  // Sent as ordinary form data with no custom headers, so the browser makes a "simple" cross-site
+  // request (no pre-flight) and can read Google's {ok:true|false} reply. The thank-you shows only
+  // when the reply says ok; anything else (error, no reply in 15 seconds) shows the email-us message.
+  // The script uses `elapsed` (seconds since the page started loading) and the hidden `website`
+  // field to drop spam silently.
+  function wire(formId,errId,failId,doneId){
     const f=document.getElementById(formId);
     if(!f) return;
-    f.addEventListener('submit',e=>{
+    const btn=f.querySelector('button[type="submit"]'), label=btn.textContent;
+    const err=document.getElementById(errId), fail=document.getElementById(failId);
+    let sending=false;
+    f.addEventListener('submit',async e=>{
       e.preventDefault();
-      const bad=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim() || (i.type==='email' && !/^\S+@\S+\.\S+$/.test(i.value)));
-      document.getElementById(errId).hidden = bad.length===0;
+      if(sending) return;
+      // Check required fields; a required choice needs one option picked.
+      const bad=[...f.querySelectorAll('[required]')].filter(i=>{
+        if(i.type==='radio') return !f.querySelector(`input[name="${i.name}"]:checked`);
+        return !i.value.trim() || (i.type==='email' && !/^\S+@\S+\.\S+$/.test(i.value));
+      });
+      err.hidden = bad.length===0; fail.hidden=true;
       if(bad.length){ bad[0].focus(); return; }
-      f.hidden=true; const d=document.getElementById(doneId); d.hidden=false; d.scrollIntoView({block:'center'});
+      sending=true; btn.disabled=true; btn.textContent='Sending…'; f.setAttribute('aria-busy','true');
+      const data=new URLSearchParams(new FormData(f));
+      data.set('form',f.dataset.form);
+      data.set('elapsed',(performance.now()/1000).toFixed(1));
+      data.set('page',location.origin+location.pathname);
+      const stop=new AbortController(), timer=setTimeout(()=>stop.abort(),15000);
+      let ok=false;
+      try{
+        const res=await fetch(f.dataset.endpoint,{method:'POST',body:data,signal:stop.signal});
+        ok=res.ok && (await res.json()).ok===true;
+      }catch(_){ ok=false; }
+      clearTimeout(timer);
+      sending=false; f.removeAttribute('aria-busy');
+      if(ok){
+        f.hidden=true; const d=document.getElementById(doneId); d.hidden=false; d.scrollIntoView({block:'center'});
+      }else{
+        btn.disabled=false; btn.textContent=label; fail.hidden=false; fail.scrollIntoView({block:'center'});
+      }
     });
   }
-  wire('projForm','projErr','projDone'); wire('joinForm','joinErr','joinDone');
+  wire('projForm','projErr','projFail','projDone'); wire('joinForm','joinErr','joinFail','joinDone');
 
   // ---------- Graphic novel lightbox ----------
   const gnBox=document.getElementById('gnBox'), gnOpen=document.getElementById('gnOpen'), gnClose=document.getElementById('gnClose');

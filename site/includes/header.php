@@ -9,6 +9,12 @@ $description = $description ?? '';
 $base = rtrim((string) getenv('SHX_BASE'), '/');
 // Preview builds only (SHX_NOINDEX=1): keep the page out of search engines. Never set for ICUK.
 $noindex = getenv('SHX_NOINDEX') === '1';
+
+// Where the project and join forms send submissions: the Apps Script web app (tools/forms/Code.gs).
+// Not secret: it's visible in every page. If the script is redeployed as a NEW deployment, update this.
+$forms_url = 'https://script.google.com/macros/s/AKfycbwznH_astcAAa16TTi003z76V3V8y53pUimQq7GQIox25QOvrVRxdv4C0RpaBZV6ZSzWg/exec';
+// Shown when a form can't send, and in the privacy page.
+$contact_email = 'hello@skillshivex.co.uk';
 ?>
 <!doctype html>
 <html lang="en-GB" data-base="<?= htmlspecialchars($base) ?>">

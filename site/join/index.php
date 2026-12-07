@@ -46,20 +46,24 @@ require __DIR__ . '/../includes/header.php';
         </ul>
       </div>
       <div>
-        <form class="f" id="joinForm" novalidate>
+        <form class="f" id="joinForm" novalidate data-form="join" data-endpoint="<?= htmlspecialchars($forms_url) ?>">
           <fieldset>
             <legend>The basics</legend>
             <div class="row2">
-              <div class="q"><label for="j1"><span class="n">1</span>Your name <span class="req">*</span></label><input id="j1" type="text" required autocomplete="name"></div>
-              <div class="q"><label for="j2"><span class="n">2</span>Email <span class="req">*</span></label><input id="j2" type="email" required autocomplete="email"></div>
+              <div class="q"><label for="j1"><span class="n">1</span>Your name <span class="req">*</span></label><input id="j1" name="name" type="text" required maxlength="100" autocomplete="name"></div>
+              <div class="q"><label for="j2"><span class="n">2</span>Email <span class="req">*</span></label><input id="j2" name="email" type="email" required maxlength="254" autocomplete="email"></div>
             </div>
-            <div class="q"><label for="j3"><span class="n">3</span>Your LinkedIn profile <span class="req">*</span></label><input id="j3" type="url" required placeholder="linkedin.com/in/…">
-              <div class="opts" role="radiogroup" aria-label="Permission to use your LinkedIn profile">
-                <label><input type="radio" name="j3p" id="j3p-y" checked>Yes, capture my skills and experience from it</label>
-                <label><input type="radio" name="j3p" id="j3p-n">No, I'll tell you myself</label>
+            <div class="q"><label for="j3"><span class="n">3</span>Your LinkedIn profile <span class="req">*</span></label><input id="j3" name="linkedin" type="url" required maxlength="300" placeholder="linkedin.com/in/…">
+              <span class="lbl" id="j3p-l">Can we look at your LinkedIn profile to understand your skills and experience? <span class="req">*</span></span>
+              <div class="opts" role="radiogroup" aria-labelledby="j3p-l" aria-required="true">
+                <label><input type="radio" name="linkedin_ok" value="yes" id="j3p-y" required>Yes, use my profile to get a picture of my skills</label>
+                <label><input type="radio" name="linkedin_ok" value="no" id="j3p-n" required>No, I'll tell you myself</label>
               </div></div>
+            <!-- Spam trap: hidden from people, so anything typed here means a bot. -->
+            <div class="hp" aria-hidden="true"><label for="j-website">Leave this empty</label><input id="j-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           </fieldset>
-          <p class="err" id="joinErr" hidden>Please add your name, a valid email and your LinkedIn profile.</p>
+          <p class="err" id="joinErr" hidden>Please add your name, a valid email and your LinkedIn profile, and choose whether we can look at it.</p>
+          <p class="err" id="joinFail" role="alert" hidden>Sorry, that didn't send. Please email us at <a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a> instead.</p>
           <div><button class="btn solid" type="submit">Join now</button></div>
         </form>
         <div class="done" id="joinDone" hidden>

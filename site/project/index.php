@@ -52,41 +52,44 @@ require __DIR__ . '/../includes/header.php';
         </ul>
       </div>
       <div>
-        <form class="f" id="projForm" novalidate>
+        <form class="f" id="projForm" novalidate data-form="project" data-endpoint="<?= htmlspecialchars($forms_url) ?>">
           <fieldset>
             <legend>About you</legend>
             <div class="row2">
-              <div class="q"><label for="p-name">Your name <span class="req">*</span></label><input id="p-name" type="text" required autocomplete="name"></div>
-              <div class="q"><label for="p-email">Email <span class="req">*</span></label><input id="p-email" type="email" required autocomplete="email"></div>
+              <div class="q"><label for="p-name">Your name <span class="req">*</span></label><input id="p-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
+              <div class="q"><label for="p-email">Email <span class="req">*</span></label><input id="p-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
             </div>
-            <div class="q"><label for="p-org">Organisation</label><input id="p-org" type="text" autocomplete="organization"></div>
+            <div class="q"><label for="p-org">Organisation</label><input id="p-org" name="org" type="text" maxlength="150" autocomplete="organization"></div>
           </fieldset>
           <fieldset>
             <legend>The project</legend>
-            <div class="q"><label for="p-what">What needs doing, and what's stuck? <span class="req">*</span></label><textarea id="p-what" required placeholder="A few sentences is plenty"></textarea></div>
+            <div class="q"><label for="p-what">What needs doing, and what's stuck? <span class="req">*</span></label><textarea id="p-what" name="what" required maxlength="5000" placeholder="A few sentences is plenty"></textarea></div>
             <div class="q"><span class="lbl" id="p-when-l">When do you need it?</span>
               <div class="opts" role="radiogroup" aria-labelledby="p-when-l">
-                <label><input type="radio" name="p-when" id="p-when-1">This month</label>
-                <label><input type="radio" name="p-when" id="p-when-2">Next three months</label>
-                <label><input type="radio" name="p-when" id="p-when-3">Later this year</label>
-                <label><input type="radio" name="p-when" id="p-when-4">Not sure yet</label>
+                <label><input type="radio" name="when" value="month" id="p-when-1">This month</label>
+                <label><input type="radio" name="when" value="quarter" id="p-when-2">Next three months</label>
+                <label><input type="radio" name="when" value="year" id="p-when-3">Later this year</label>
+                <label><input type="radio" name="when" value="unsure" id="p-when-4">Not sure yet</label>
               </div></div>
             <div class="q"><span class="lbl" id="p-bud-l">Rough budget</span>
               <div class="opts" role="radiogroup" aria-labelledby="p-bud-l">
-                <label><input type="radio" name="p-bud" id="p-bud-1">Under £5k</label>
-                <label><input type="radio" name="p-bud" id="p-bud-2">£5k–£25k</label>
-                <label><input type="radio" name="p-bud" id="p-bud-3">£25k–£100k</label>
-                <label><input type="radio" name="p-bud" id="p-bud-4">£100k+</label>
-                <label><input type="radio" name="p-bud" id="p-bud-5">Not sure</label>
+                <label><input type="radio" name="budget" value="under-5k" id="p-bud-1">Under £5k</label>
+                <label><input type="radio" name="budget" value="5k-25k" id="p-bud-2">£5k–£25k</label>
+                <label><input type="radio" name="budget" value="25k-50k" id="p-bud-3">£25k–£50k</label>
+                <label><input type="radio" name="budget" value="50k-plus" id="p-bud-4">£50k+</label>
+                <label><input type="radio" name="budget" value="unsure" id="p-bud-5">Not sure</label>
               </div></div>
-            <div class="q"><label for="p-src">How did you hear about us?</label><input id="p-src" type="text"></div>
+            <div class="q"><label for="p-src">How did you hear about us?</label><input id="p-src" name="source" type="text" maxlength="300"></div>
+            <!-- Spam trap: hidden from people, so anything typed here means a bot. -->
+            <div class="hp" aria-hidden="true"><label for="p-website">Leave this empty</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           </fieldset>
           <p class="err" id="projErr" hidden>Please add your name, a valid email and a line about the project.</p>
+          <p class="err" id="projFail" role="alert" hidden>Sorry, that didn't send. Please email us at <a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a> instead.</p>
           <div><button class="btn solid" type="submit">Send my project</button></div>
         </form>
         <div class="done" id="projDone" hidden>
           <h3>Thanks, your project is with Mike.</h3>
-          <p class="muted">You'll hear back within two working days. (Prototype: nothing has been sent.)</p>
+          <p class="muted">You'll hear back within two working days.</p>
         </div>
       </div>
     </div>
