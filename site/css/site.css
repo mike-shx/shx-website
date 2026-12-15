@@ -150,13 +150,17 @@ section.alt .explain-box{background:var(--ink)}
 section.alt .case{background:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font:600 .72rem/1 var(--body);text-transform:uppercase;letter-spacing:.1em;padding:6px 9px;border-radius:6px;background:var(--wax);color:var(--smoke)}
-.tags .ex{background:transparent;border:1px dashed var(--pollen);color:var(--pollen)}
+.tags .delivery{background:transparent;border:1px solid var(--pollen);color:var(--pollen)}
+.case .client{margin:0 0 -8px;font:600 .9rem/1.3 var(--body);color:var(--pollen)}
+.case h3{line-height:1.2}
 .case dl{margin:0;display:grid;gap:10px}
 .case dt{font:600 .74rem/1 var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--pollen)}
 .case dd{margin:4px 0 0;color:var(--smoke);font-size:.97rem}
 .case .outcome{font:700 1.05rem/1.35 var(--display);color:var(--paper)}
 .case .roles{font-size:.85rem;color:var(--smoke);border-top:1px solid var(--wax);padding-top:12px;margin-top:auto}
-.case.short dl > div:not(.keep){display:none}
+.case .cquote{margin:0;border-left:2px solid var(--pollen);padding-left:12px}
+.case .cquote blockquote{margin:0;font:600 1rem/1.4 var(--display);color:var(--paper)}
+.case .cquote figcaption{margin-top:6px;font-size:.85rem;color:var(--smoke)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .chip{background:none;border:1px solid var(--wax);color:var(--smoke);border-radius:999px;padding:8px 14px;font:500 .92rem var(--body);cursor:pointer}
 .chip[aria-pressed="true"]{border-color:var(--pollen);color:var(--paper);background:color-mix(in srgb,var(--pollen) 14%,transparent)}

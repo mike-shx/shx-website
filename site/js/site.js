@@ -124,72 +124,12 @@
   const avs=ribbonImgs.map(([c,src])=>`<span class="av ${c}" style="background-image:url(${src})"></span>`).join('');
   document.querySelectorAll('.ribbon .track').forEach(t=>{ t.innerHTML=avs+avs; });
 
-  // ---------- Case studies (fictitious placeholders) ----------
-  const cases=[
-    {t:'Contract backlog cleared for a regional housing association',type:'Non-creative',scale:'Medium',area:'Legal',
-     s:'A housing association with 4,000 homes was renewing every supplier contract in one year.',
-     p:'Their in-house lawyer had 140 contracts waiting and no budget for a law firm.',
-     so:'A contracts lawyer and a legal-ops consultant triaged the pile, built templates for the common cases and handled the complex ones. Twelve weeks.',
-     o:'All 140 contracts renewed on time, at about a third of the quoted law-firm cost.',
-     l:'Templates first: they turned most of the backlog into routine work.',
-     roles:'Contracts lawyer · Legal ops · Project lead'},
-    {t:'Sales pipeline rebuilt after a B2B software firm lost its sales lead',type:'Non-creative',scale:'Small',area:'Sales',
-     s:'A 30-person software company lost its only senior seller mid-quarter.',
-     p:'The pipeline lived in one person\'s head and the board wanted a forecast in a month.',
-     so:'A sales consultant and a CRM specialist rebuilt the pipeline from email history, ran 25 customer calls and coached a junior hire. Six weeks.',
-     o:'£420k of pipeline recovered and a forecast the board signed off.',
-     l:'The handover document mattered more than the CRM.',
-     roles:'Sales lead · CRM specialist'},
-    {t:'National appeal campaign for a children\'s charity',type:'Creative',scale:'Large',area:'Brand',
-     s:'A national charity needed its biggest appeal in a decade, across TV, social and events.',
-     p:'Its agency roster was too slow and too expensive for a six-month window.',
-     so:'Nine members across strategy, film, copy, design and events worked as one studio, led by a single member. Six months.',
-     o:'Appeal target beaten by 18%, delivered for less than one agency\'s retainer.',
-     l:'One lead and one weekly rhythm kept nine independents moving as a team.',
-     roles:'Strategist · Director · Copywriter · Designers · Events'},
-    {t:'Customer onboarding redesigned for a logistics SME',type:'Non-creative',scale:'Medium',area:'Operations',
-     s:'A parcel-logistics firm was winning new accounts faster than it could set them up.',
-     p:'New customers waited three weeks to ship, and some walked away.',
-     so:'An operations consultant mapped the process, a developer automated two manual steps and a trainer coached the team. Eight weeks.',
-     o:'Set-up time cut from 21 days to 5.',
-     l:'Shadow the team for a week before changing anything.',
-     roles:'Operations · Automation · Training'},
-    {t:'Funding bid and financial model for a community energy co-op',type:'Non-creative',scale:'Small',area:'Finance',
-     s:'A volunteer-run energy co-op had one shot at a £250k capital grant.',
-     p:'Nobody on the board could build the financial model the funder required.',
-     so:'A finance specialist built the model and a bid writer shaped the case, working evenings around the volunteers. Three weeks.',
-     o:'Grant awarded in full at the first attempt.',
-     l:'A model the volunteers could update themselves was worth as much as the bid.',
-     roles:'Finance · Bid writer'},
-    {t:'Podcast series for a professional body',type:'Creative',scale:'Small',area:'Media',
-     s:'A professional body wanted to reach younger members who ignored its journal.',
-     p:'It had no audio experience and a tight budget.',
-     so:'A producer, a presenter and a designer created a format, recorded eight episodes and trained staff to carry it on. Ten weeks.',
-     o:'Eight episodes, 12,000 listens in the first quarter.',
-     l:'Train the client to run it after you leave.',
-     roles:'Producer · Presenter · Designer'}
-  ];
-  function card(c,short){
-    return `<article class="case${short?' short':''}" data-type="${c.type}" data-scale="${c.scale}">
-      <div class="tags"><span class="ex">Illustrative example</span><span>${c.type}</span><span>${c.scale}</span><span>${c.area}</span></div>
-      <h3>${c.t}</h3>
-      <dl>
-        <div><dt>Situation</dt><dd>${c.s}</dd></div>
-        <div class="keep"><dt>Problem</dt><dd>${c.p}</dd></div>
-        <div><dt>Solution</dt><dd>${c.so}</dd></div>
-        <div class="keep"><dt>Outcome</dt><dd class="outcome">${c.o}</dd></div>
-        <div><dt>Learnings</dt><dd>${c.l}</dd></div>
-      </dl>
-      <div class="roles">${c.roles}</div>
-    </article>`;
-  }
-  fill('homeCases',[cases[2],cases[0],cases[1]].map(c=>card(c,true)).join(''));
-  fill('projCases',[cases[0],cases[3],cases[4]].map(c=>card(c,true)).join(''));
-  const all=fill('allCases',cases.map(c=>card(c,false)).join(''));
+  // ---------- Case studies filter (cards are written by PHP) ----------
+  const all=document.getElementById('allCases');
   if(all) document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const f=b.dataset.f;
-    all.querySelectorAll('.case').forEach(el=>{ el.hidden = !(f==='all'||el.dataset.type===f||el.dataset.scale===f); });
+    all.querySelectorAll('.case').forEach(el=>{ el.hidden = !(f==='all'||el.dataset.areas.split('|').includes(f)); });
   }));
 
   // ---------- Journeys ----------

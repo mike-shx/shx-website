@@ -80,7 +80,9 @@ require __DIR__ . '/includes/header.php';
         <span class="eyebrow">Projects</span>
         <h2>All skills, all sectors, all styles. <em>All collaborative</em>.</h2>
       </div>
-      <div class="cards" id="homeCases"></div>
+      <div class="cards" id="homeCases">
+<?php require_once __DIR__ . '/includes/case-studies.php'; echo shx_featured_cases(); ?>
+      </div>
       <p style="margin-top:28px"><a class="btn line" href="<?= $base ?>/case-studies/">See all case studies</a></p>
     </div>
   </section>

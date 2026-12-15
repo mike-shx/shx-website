@@ -36,7 +36,9 @@ require __DIR__ . '/../includes/header.php';
   <section class="blk band">
     <div class="wrap">
       <div class="stack"><span class="eyebrow">Recent work</span><h2>The kind of thing we take on</h2></div>
-      <div class="cards" id="projCases"></div>
+      <div class="cards" id="projCases">
+<?php require_once __DIR__ . '/../includes/case-studies.php'; echo shx_featured_cases(); ?>
+      </div>
     </div>
   </section>
 

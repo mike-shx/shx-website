@@ -14,7 +14,7 @@
     <a class="brand" href="<?= $base ?>/" aria-label="SkillsHiveX home">
       <img class="logo" src="<?= $base ?>/img/logo.png" alt="SkillsHiveX" width="355" height="171">
     </a>
-    <small>Prototype V3 · 19 Nov 2026 · Images, avatars and case studies are placeholders</small>
+    <small>Prototype V3 · 19 Nov 2026 · Images and avatars are placeholders</small>
   </div>
 </footer>
 

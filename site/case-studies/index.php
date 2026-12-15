@@ -1,8 +1,9 @@
 <?php
 $page  = 'case-studies';
 $title = 'Case studies | SkillsHiveX';
-$description = 'How SkillsHiveX pop-up teams work across skills, sectors and project sizes. Each story covers the situation, problem, solution, outcome and what we learned.';
+$description = 'How SkillsHiveX pop-up teams work across skills and sectors. Each story covers the situation, problem, solution, outcome and what we learned.';
 require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../includes/case-studies.php';
 ?>
 <!-- ================= CASE STUDIES ================= -->
 <div data-page="stories">
@@ -10,19 +11,16 @@ require __DIR__ . '/../includes/header.php';
     <div class="wrap stack">
       <span class="eyebrow">Case studies</span>
       <h1>All skills, all sectors, all styles. <em>All collaborative</em>.</h1>
-      <p class="lede">Each story follows the same shape: situation, problem, solution, outcome, learnings. The examples below are illustrative and will be replaced with real member projects.</p>
+      <p class="lede">Each story follows the same shape: situation, problem, solution, outcome, learnings.</p>
       <div class="filters" role="group" aria-label="Filter case studies">
-        <button class="chip" aria-pressed="true" data-f="all">All</button>
-        <button class="chip" aria-pressed="false" data-f="Non-creative">Non-creative</button>
-        <button class="chip" aria-pressed="false" data-f="Creative">Creative</button>
-        <button class="chip" aria-pressed="false" data-f="Large">Large</button>
-        <button class="chip" aria-pressed="false" data-f="Medium">Medium</button>
-        <button class="chip" aria-pressed="false" data-f="Small">Small</button>
+        <?= shx_case_filters() ?>
       </div>
     </div>
   </section>
   <section class="blk band" style="padding-top:8px">
-    <div class="wrap"><div class="cards" id="allCases"></div></div>
+    <div class="wrap"><div class="cards" id="allCases">
+<?php foreach ($shx_cases as $c) echo shx_case_card($c); ?>
+    </div></div>
   </section>
 </div>
 
