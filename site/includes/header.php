@@ -15,6 +15,8 @@ $noindex = getenv('SHX_NOINDEX') === '1';
 $forms_url = 'https://script.google.com/macros/s/AKfycbwznH_astcAAa16TTi003z76V3V8y53pUimQq7GQIox25QOvrVRxdv4C0RpaBZV6ZSzWg/exec';
 // Shown when a form can't send, and in the privacy page.
 $contact_email = 'hello@skillshivex.co.uk';
+// Google Calendar appointment schedule for the 25-minute onboarding conversation (join thank-you).
+$booking_url = 'https://calendar.app.google/kgdYmcAgwEmCQgDv7';
 ?>
 <!doctype html>
 <html lang="en-GB" data-base="<?= htmlspecialchars($base) ?>">

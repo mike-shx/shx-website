@@ -156,19 +156,6 @@
   const nav=byId('mainNav'), menuBtn=byId('menuBtn');
   menuBtn.addEventListener('click',()=>{ const o=nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',o); });
 
-  // ---------- Forms ----------
-  // V3: mock onboarding calendar (next five working days, four slots each)
-  (function(){
-    const box=document.getElementById('slots'), book=document.getElementById('slotBook'), done=document.getElementById('slotDone');
-    if(!box) return;
-    const times=['09:30','11:00','14:00','16:30']; let d=new Date(); d.setHours(12,0,0,0); let days=[];
-    while(days.length<5){ d=new Date(d.getTime()+864e5); if(d.getDay()%6) days.push(new Date(d)); }
-    const fmt=x=>x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-    box.innerHTML=days.map((x,i)=>`<div class="day"><b>${fmt(x)}</b>${times.map((t,k)=>(i+k)%3===2?`<span class="slot gone">${t}</span>`:`<button type="button" class="slot" data-v="${fmt(x)} at ${t}" aria-pressed="false">${t}</button>`).join('')}</div>`).join('');
-    let pick=null;
-    box.addEventListener('click',e=>{ const b=e.target.closest('button.slot'); if(!b) return; box.querySelectorAll('button.slot').forEach(x=>x.setAttribute('aria-pressed',x===b)); pick=b.dataset.v; book.disabled=false; });
-    book.addEventListener('click',()=>{ if(!pick) return; box.hidden=true; book.hidden=true; done.hidden=false; done.innerHTML=`<b style="color:var(--paper)">You're booked in for ${pick}.</b> Your Discord invite follows. (Prototype: nothing has been booked.)`; });
-  })();
   // ---------- Forms: send to the Apps Script web app (tools/forms/Code.gs) ----------
   // Sent as ordinary form data with no custom headers, so the browser makes a "simple" cross-site
   // request (no pre-flight) and can read Google's {ok:true|false} reply. The thank-you shows only

@@ -68,10 +68,9 @@ require __DIR__ . '/../includes/header.php';
         </form>
         <div class="done" id="joinDone" hidden>
           <h3>Welcome to the hive.</h3>
-          <p class="muted">Choose a time slot from the calendar, we can't wait to meet you!</p>
-          <div class="slots" id="slots"></div>
-          <div><button class="btn solid" type="button" id="slotBook" disabled>Book this slot</button></div>
-          <p class="muted" id="slotDone" hidden></p>
+          <p class="muted">Great to meet you. Pick a time for a 25-minute conversation about what you're working towards.</p>
+          <div><a class="btn solid" href="<?= htmlspecialchars($booking_url) ?>" target="_blank" rel="noopener">Book a 25-minute conversation<span class="sr"> (opens in a new tab)</span></a></div>
+          <p class="muted">After we've talked, we'll send you an invite to the community.</p>
         </div>
       </div>
     </div>
