@@ -60,7 +60,7 @@ var FORMS = {
     fields: [
       { key: 'name', label: 'Name', required: true, max: 100 },
       { key: 'email', label: 'Email', required: true, max: 254, email: true },
-      { key: 'linkedin', label: 'LinkedIn', required: true, max: 300 },
+      { key: 'linkedin', label: 'LinkedIn', max: 300 },
       { key: 'linkedin_ok', label: 'LinkedIn permission', required: true, options: {
         yes: 'Yes, use my profile to get a picture of my skills', no: "No, I'll tell you myself" } }
     ]
