@@ -275,6 +275,21 @@ footer .brand .logo{height:96px}
 .foot-nav a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 .foot-legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--wax)}
 .foot-legal p{max-width:none;font-size:.8rem;line-height:1.5;color:var(--smoke)}
+.linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linklike:hover{color:var(--paper)}
+
+/* Analytics consent banner: a slim bar at the bottom; both choices look the same */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--comb);border-top:1px solid var(--wax);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding-block:14px calc(14px + env(safe-area-inset-bottom,0px))}
+.consent-in{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.consent p{font-size:.92rem;color:var(--smoke);max-width:70ch}
+.consent p a{color:var(--paper);text-underline-offset:3px}
+.consent p a:hover{color:var(--amber)}
+.consent-btns{display:flex;gap:10px;flex-wrap:wrap}
+.consent .btn{padding:11px 18px;font-size:.92rem}
+@media (max-width:620px){.consent-btns{width:100%}.consent .btn{flex:1}}
+/* Founder video: the note about YouTube cookies under the player */
+.video-note{font-size:.85rem;color:var(--smoke)}
+.video-note a{color:var(--paper);text-underline-offset:3px}
 @media (max-width:620px){
   .foot-grid,.foot-nav{grid-template-columns:1fr;gap:28px}
   .foot-nav a{display:flex;align-items:center;min-height:44px;padding:0}

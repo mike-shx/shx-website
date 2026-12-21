@@ -7,6 +7,9 @@ $description = $description ?? '';
 // Base address put in front of every link, image, CSS and JS path. Empty on ICUK, so addresses stay as /project/ etc.
 // The GitHub Pages preview build sets SHX_BASE=/shx-website (see build/build.sh).
 $base = rtrim((string) getenv('SHX_BASE'), '/');
+// Google Analytics 4. It only loads after a visitor clicks "Accept analytics", and only on skillshivex.co.uk
+// (site.js checks the address), so the preview and ICUK staging never send data. Not secret: it's in every page.
+$ga_id = 'G-CEFNNPEE6Z';
 // Dates (the footer year, the privacy page's build date) use UK time.
 date_default_timezone_set('Europe/London');
 // Preview builds only (SHX_NOINDEX=1): keep the page out of search engines. Never set for ICUK.
@@ -38,9 +41,15 @@ $contact_email = 'hello@skillshivex.co.uk';
 $booking_url = 'https://calendar.app.google/kgdYmcAgwEmCQgDv7';
 ?>
 <!doctype html>
-<html lang="en-GB" data-base="<?= htmlspecialchars($base) ?>">
+<html lang="en-GB" data-base="<?= htmlspecialchars($base) ?>" data-ga="<?= htmlspecialchars($ga_id) ?>">
 <head>
 <meta charset="utf-8">
+<script>
+// Google Consent Mode v2: everything denied until the visitor accepts analytics (site.js handles the banner).
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <?php if ($noindex): ?>
 <meta name="robots" content="noindex, nofollow">

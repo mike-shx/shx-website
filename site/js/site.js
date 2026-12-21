@@ -215,6 +215,58 @@
       if(e.key==='Tab'){ e.preventDefault(); gnClose.focus(); }
     });
   }
+  // ---------- Analytics consent (Google Analytics 4 + Consent Mode v2) ----------
+  // The header sets every consent type to denied. Nothing loads from Google until the visitor clicks
+  // "Accept analytics", and then only analytics storage is granted (ads settings stay denied). The choice is kept
+  // in localStorage; with no choice the banner stays up and nothing runs. GA only loads on skillshivex.co.uk,
+  // so the preview and ICUK staging can show the banner without sending data.
+  (function(){
+    const GA=document.documentElement.dataset.ga, KEY='shx-analytics-consent';
+    const live=/^(www\.)?skillshivex\.co\.uk$/.test(location.hostname);
+    const gtag=window.gtag||function(){ (window.dataLayer=window.dataLayer||[]).push(arguments); };
+    const bar=byId('consent'), settings=byId('cookieSettings');
+    if(!GA || !bar) return;
+    const read=()=>{ try{ return localStorage.getItem(KEY); }catch(_){ return null; } };
+    const save=v=>{ try{ localStorage.setItem(KEY,v); }catch(_){} };
+    let loaded=false;
+    function start(){
+      window['ga-disable-'+GA]=false;
+      gtag('consent','update',{analytics_storage:'granted'});
+      if(!live){ console.info('[SHX] Analytics accepted. On skillshivex.co.uk Google Analytics would load now; this is not the live site, so nothing is sent.'); return; }
+      if(loaded) return; loaded=true;
+      gtag('js',new Date()); gtag('config',GA);
+      const s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);
+      document.head.appendChild(s);
+    }
+    function stop(){
+      gtag('consent','update',{analytics_storage:'denied'});
+      window['ga-disable-'+GA]=true;
+      // Delete the GA cookies on the exact host and on the parent domain, where GA usually sets them.
+      const names=['_ga','_ga_'+GA.replace(/^G-/,'')];
+      document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga(_|$)/.test(n)&&!names.includes(n)).forEach(n=>names.push(n));
+      const doms=['', location.hostname, '.'+location.hostname, '.skillshivex.co.uk'];
+      for(const n of names) for(const d of doms) document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');
+      if(!live) console.info('[SHX] Analytics declined. Consent set back to denied and any _ga cookies deleted.');
+    }
+    function show(focus){
+      bar.hidden=false;
+      document.body.style.paddingBottom=bar.offsetHeight+'px';
+      if(focus) bar.querySelector('button').focus();
+    }
+    function hide(){ bar.hidden=true; document.body.style.paddingBottom=''; }
+    bar.querySelectorAll('[data-consent]').forEach(b=>b.addEventListener('click',()=>{
+      const v=b.dataset.consent;
+      save(v); hide();
+      if(v==='granted') start(); else stop();
+      if(settings) settings.focus();
+    }));
+    if(settings) settings.addEventListener('click',()=>show(true));
+    addEventListener('resize',()=>{ if(!bar.hidden) document.body.style.paddingBottom=bar.offsetHeight+'px'; });
+    const choice=read();
+    if(choice==='granted') start();
+    else if(choice!=='denied') show(false);
+  })();
+
   // ---------- Founder video: click to play ----------
   // Nothing loads from YouTube until the play button is pressed; then the thumbnail is swapped
   // for a privacy-enhanced (youtube-nocookie.com) player. Ctrl/Cmd/Shift/middle-click still open YouTube.

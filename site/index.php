@@ -41,6 +41,7 @@ require __DIR__ . '/includes/header.php';
           <a class="play" href="https://youtu.be/E0eBn5flp7k" target="_blank" rel="noopener" aria-label="Play video: a few words from our founder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#1a1204"/></svg></a>
           <div class="vox"><span>"Conversations that turn ideas into income"</span><span>"I found my tribe"</span></div>
         </div>
+        <p class="video-note">Playing this video loads it from YouTube, which may set cookies. <a href="<?= $base ?>/privacy/">Privacy</a></p>
       </div>
     </div>
   </section>

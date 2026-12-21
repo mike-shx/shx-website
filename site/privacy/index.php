@@ -43,7 +43,9 @@ $mail = '<a href="mailto:' . htmlspecialchars($contact_email) . '">' . htmlspeci
       <p>We keep enquiries, join requests and bookings for 12 months from our last contact with you, then delete them. If you become a client or a member, we keep what we need for as long as we work together.</p>
 
       <h2>Cookies and similar technologies</h2>
-      <p>This site doesn't use advertising or analytics cookies. The intro video only loads from YouTube when you press play, using YouTube's privacy-enhanced mode; once you play it, YouTube may set its own cookies.</p>
+      <p>We use Google Analytics to understand how people find and use this site, such as which pages are visited and how people arrive, so we can improve it. Google Analytics sets cookies, so it only runs if you choose "Accept analytics" on our cookie banner. If you choose "No thanks", or don't choose, no analytics cookies are set. You can change your choice at any time using "Cookie settings" at the bottom of every page.</p>
+      <p>Google provides Google Analytics for us under its data processing terms, and we keep analytics data for 14 months. We remember your cookie choice in your browser so we don't ask on every page.</p>
+      <p>The intro video only loads from YouTube when you press play, using YouTube's privacy-enhanced mode; once you play it, YouTube may set its own cookies.</p>
 
       <h2>Your rights</h2>
       <p>You can ask us to show you the information we hold about you, correct it, delete it, stop or limit how we use it, or give it to you in a form you can take elsewhere. Where we rely on your consent, you can withdraw it at any time. Email <?= $mail ?> and we'll reply within one month.</p>

@@ -46,9 +46,13 @@ We keep enquiries, join requests and bookings for 12 months from our last contac
 
 ## Cookies and similar technologies
 
-This site doesn't use advertising or analytics cookies. The intro video only loads from YouTube when you press play, using YouTube's privacy-enhanced mode; once you play it, YouTube may set its own cookies.
+We use Google Analytics to understand how people find and use this site, such as which pages are visited and how people arrive, so we can improve it. Google Analytics sets cookies, so it only runs if you choose "Accept analytics" on our cookie banner. If you choose "No thanks", or don't choose, no analytics cookies are set. You can change your choice at any time using "Cookie settings" at the bottom of every page.
 
-[This section will be confirmed by the cookie audit before go-live. If the audit finds anything else that stores or reads information on a visitor's device, flag it to Mike rather than changing this text.]
+Google provides Google Analytics for us under its data processing terms, and we keep analytics data for 14 months. We remember your cookie choice in your browser so we don't ask on every page.
+
+The intro video only loads from YouTube when you press play, using YouTube's privacy-enhanced mode; once you play it, YouTube may set its own cookies.
+
+[Replaced by Mike on 21 December 2026, when Google Analytics was added with the consent banner. The cookie audit before go-live should confirm this matches what the live site does. If it finds anything else that stores or reads information on a visitor's device, flag it to Mike rather than changing this text.]
 
 ## Your rights
 

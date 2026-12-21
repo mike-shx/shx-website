@@ -38,9 +38,20 @@
     </nav>
   </div>
   <div class="wrap foot-legal">
-    <p>&copy; <?= date('Y') ?> Skills Hive Decentral Ltd, trading as SkillsHiveX. Registered in England and Wales, company number 15063488. Registered office: 76 Croham Road, South Croydon, England, CR2 7BD.</p>
+    <p>&copy; <?= date('Y') ?> Skills Hive Decentral Ltd, trading as SkillsHiveX. Registered in England and Wales, company number 15063488. Registered office: 76 Croham Road, South Croydon, England, CR2 7BD. <button type="button" class="linklike" id="cookieSettings">Cookie settings</button></p>
   </div>
 </footer>
+
+<!-- Analytics consent banner: shown by site.js until the visitor chooses. Ignoring it counts as no. -->
+<div class="consent band" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <div class="wrap consent-in">
+    <p>We'd like to use analytics cookies to see how people find and use this site, so we can make it better. They only run if you say yes. <a href="<?= $base ?>/privacy/">Privacy</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn line" data-consent="granted">Accept analytics</button>
+      <button type="button" class="btn line" data-consent="denied">No thanks</button>
+    </div>
+  </div>
+</div>
 
 <script src="<?= $base ?>/js/site.js"></script>
 

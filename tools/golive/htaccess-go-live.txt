@@ -26,6 +26,11 @@ Not needed: /, /how-it-works/ and /case-studies/ keep the same address.
 The new privacy page should live at /privacy/, so the old address keeps working. If it ends up
 somewhere else, add: RedirectMatch 301 ^/privacy/?$ /<new address>/
 
+# www to the main address, keeping the rest of the address (e.g. www.../about/ -> https://skillshivex.co.uk/about/)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.skillshivex\.co\.uk$ [NC]
+RewriteRule ^(.*)$ https://skillshivex.co.uk/$1 [R=301,L]
+
 # Old pages
 RedirectMatch 301 ^/about/?$ /our-story/
 RedirectMatch 301 ^/services/?$ /how-it-works/
