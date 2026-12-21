@@ -238,6 +238,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pollen)}
 .list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
 .list li::before{content:"";width:12px;height:13px;margin-top:6px;background:var(--pollen);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .pagehead{padding-block:clamp(40px,6vw,72px) 8px}
+.pagehead.notfound{padding-block:clamp(64px,12vw,140px)}
+.notfound .doors{margin-top:12px}
 
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 

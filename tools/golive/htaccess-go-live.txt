@@ -1,0 +1,21 @@
+Lines to add BY HAND to the live site's .htaccess on ICUK at go-live
+===================================================================
+
+This file is a note, not a .htaccess file. It lives in tools/, so it is never uploaded.
+The repo never holds a real .htaccess: the staging one carries the password protection and
+is managed by hand on the server, and an uploaded copy would overwrite it.
+
+At go-live, open the live site's .htaccess on ICUK and add these lines (keep anything already there).
+
+
+1. Not found page
+-----------------
+The ICUK build has a 404.html at the top of the site. This line tells Apache to show it for
+any address that doesn't exist:
+
+ErrorDocument 404 /404.html
+
+
+2. Redirects from the old WordPress addresses
+---------------------------------------------
+Not added yet: the proposed list is waiting for Mike's decisions.

@@ -40,18 +40,24 @@ esac
 
 # Every page is site/index.php or site/<folder>/index.php (site/includes holds the shared parts, not pages).
 pages=$(cd "$site" && ls index.php */index.php | grep -v '^includes/')
-for page in $pages; do
-  dir=$(dirname "$page")
-  mkdir -p "$out/$dir"
+# build_page <PHP file in site/> <HTML file in the output>
+build_page() {
+  mkdir -p "$(dirname "$out/$2")"
   # Any PHP notice or warning fails the build rather than ending up in the HTML.
-  if ! php -n -d error_reporting=E_ALL -d display_errors=stderr "$site/$page" > "$out/$dir/index.html" 2> "$out/.php-errors"; then
-    cat "$out/.php-errors" >&2; echo "PHP failed on $page" >&2; exit 1
+  if ! php -n -d error_reporting=E_ALL -d display_errors=stderr "$site/$1" > "$out/$2" 2> "$out/.php-errors"; then
+    cat "$out/.php-errors" >&2; echo "PHP failed on $1" >&2; exit 1
   fi
   if [ -s "$out/.php-errors" ]; then
-    cat "$out/.php-errors" >&2; echo "PHP warnings on $page" >&2; exit 1
+    cat "$out/.php-errors" >&2; echo "PHP warnings on $1" >&2; exit 1
   fi
-  echo "built $dir/index.html"
+  echo "built $2"
+}
+for page in $pages; do
+  build_page "$page" "$(dirname "$page")/index.html"
 done
+# The not found page sits at the top as 404.html (GitHub Pages serves it for missing addresses;
+# ICUK needs an ErrorDocument line, see tools/golive/htaccess-go-live.txt).
+build_page 404.php 404.html
 rm -f "$out/.php-errors"
 
 cp -R "$site/css" "$site/js" "$site/img" "$out/"
@@ -66,14 +72,14 @@ fi
 
 # Safety checks: with a base address set, no root path may be left without it.
 if [ -n "$base" ]; then
-  if grep -rnE '(href|src)="/' "$out" --include=index.html | grep -vE "(href|src)=\"$base/"; then
+  if grep -rnE '(href|src)="/' "$out" --include=index.html --include=404.html | grep -vE "(href|src)=\"$base/"; then
     echo "Found root paths without the base address (above)" >&2; exit 1
   fi
 fi
-# The noindex tag must be on every page of a preview build and on none of an ICUK build.
-tagged=$({ grep -rl 'name="robots" content="noindex' "$out" --include=index.html || true; } | wc -l)
-total=$(echo "$pages" | wc -w)
+# The noindex tag must be on every page of a preview build (404 page included) and on none of an ICUK build.
+tagged=$({ grep -rl 'name="robots" content="noindex' "$out" --include=index.html --include=404.html || true; } | wc -l)
+total=$(( $(echo "$pages" | wc -w) + 1 ))
 if [ "$noindex" = 1 ] && [ "$tagged" -ne "$total" ]; then echo "noindex missing from some pages" >&2; exit 1; fi
 if [ "$noindex" = 0 ] && [ "$tagged" -ne 0 ]; then echo "noindex found in a build that must not have it" >&2; exit 1; fi
 
-echo "Done: $total pages in $out (base '${base}', noindex $noindex)"
+echo "Done: $total pages (404 included) in $out (base '${base}', noindex $noindex)"

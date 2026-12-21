@@ -1,5 +1,5 @@
 <?php // Shared bottom of every page: closing banner, footer and the site script ?>
-<?php if ($page !== 'how-it-works'): // this banner was hidden on How it works ?>
+<?php if (!in_array($page, ['how-it-works', '404'], true)): // hidden on How it works, and on the 404 page, which has its own buttons ?>
 <section class="cta band">
   <div class="wrap" style="padding-block:56px">
     <h2>Got a project, or <em>looking for your people</em>?</h2>
