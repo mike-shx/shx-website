@@ -29,7 +29,7 @@ require __DIR__ . '/../includes/header.php';
   <section class="blk alt band">
     <div class="wrap">
       <div class="stack"><span class="eyebrow">What happens next</span><h2>From first call to delivery</h2></div>
-      <div class="journey" id="projJourney"></div>
+      <div class="journey grow" id="projJourney"></div>
     </div>
   </section>
 

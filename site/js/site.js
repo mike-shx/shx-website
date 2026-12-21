@@ -116,7 +116,7 @@
   const byId=id=>document.getElementById(id);
   const fill=(id,html)=>{ const el=byId(id); if(el) el.innerHTML=html; return el; };
   if(byId('swarm')) swarm(byId('swarm'),{hover:true,anchor:document.querySelector('[data-page="home"] .swarm-panel')});
-  if(byId('swarm2')) swarm(byId('swarm2'),{centerProject:true,anchor:document.querySelector('[data-page="project"] .swarm-panel')});
+  if(byId('swarm2')) swarm(byId('swarm2'),{hover:true,centerProject:true,anchor:document.querySelector('[data-page="project"] .swarm-panel')});
 
   // ---------- Ribbon ----------
   
@@ -145,9 +145,10 @@
     ['Scope','We fix it','One lead, one fixed price, one clear plan.'],
     ['Deliver','The team gets it done','You deal with the lead throughout. Then an honest retrospective.']
   ];
-  const j=(arr,ex,grow)=>arr.map((s,i)=>`<div class="step"><div class="hex"${grow?' tabindex="0"':''}>${i+1}</div><small>Step ${i+1}</small><h3>${s[0]}</h3><p class="muted">${s[1]}.</p>${ex?`<p class="ex">${s[2]}</p>`:''}</div>`).join('');
-  fill('homeJourney',j(steps,false,true));
-  fill('howJourney',j(steps,true,true));
+  // The hover effect comes from the journey's "grow" class. The hexagons are decoration, so they are not Tab stops.
+  const j=(arr,ex)=>arr.map((s,i)=>`<div class="step"><div class="hex">${i+1}</div><small>Step ${i+1}</small><h3>${s[0]}</h3><p class="muted">${s[1]}.</p>${ex?`<p class="ex">${s[2]}</p>`:''}</div>`).join('');
+  fill('homeJourney',j(steps,false));
+  fill('howJourney',j(steps,true));
   fill('projJourney',j(projSteps,true));
 
   // ---------- Mobile menu ----------
