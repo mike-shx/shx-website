@@ -226,6 +226,8 @@
     const gtag=window.gtag||function(){ (window.dataLayer=window.dataLayer||[]).push(arguments); };
     const bar=byId('consent'), settings=byId('cookieSettings');
     if(!GA || !bar) return;
+    // First in the tab order, so keyboard users reach the choice straight away (it still sits at the bottom of the screen).
+    document.body.prepend(bar);
     const read=()=>{ try{ return localStorage.getItem(KEY); }catch(_){ return null; } };
     const save=v=>{ try{ localStorage.setItem(KEY,v); }catch(_){} };
     let loaded=false;
@@ -248,17 +250,20 @@
       for(const n of names) for(const d of doms) document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');
       if(!live) console.info('[SHX] Analytics declined. Consent set back to denied and any _ga cookies deleted.');
     }
+    let reopened=false;
     function show(focus){
+      reopened=!!focus;
       bar.hidden=false;
       document.body.style.paddingBottom=bar.offsetHeight+'px';
-      if(focus) bar.querySelector('button').focus();
+      if(focus) bar.querySelector('button').focus({preventScroll:true});
     }
     function hide(){ bar.hidden=true; document.body.style.paddingBottom=''; }
     bar.querySelectorAll('[data-consent]').forEach(b=>b.addEventListener('click',()=>{
       const v=b.dataset.consent;
       save(v); hide();
       if(v==='granted') start(); else stop();
-      if(settings) settings.focus();
+      // Back to Cookie settings only if the banner was opened from there; a first visit keeps its place on the page.
+      if(reopened && settings) settings.focus({preventScroll:true});
     }));
     if(settings) settings.addEventListener('click',()=>show(true));
     addEventListener('resize',()=>{ if(!bar.hidden) document.body.style.paddingBottom=bar.offsetHeight+'px'; });
