@@ -18,4 +18,39 @@ ErrorDocument 404 /404.html
 
 2. Redirects from the old WordPress addresses
 ---------------------------------------------
-Not added yet: the proposed list is waiting for Mike's decisions.
+Agreed with Mike on 21 Dec 2026. The old pages and posts were listed from the live WordPress site
+(it has no sitemap). Each line matches one old address exactly, with or without the final slash,
+and sends it permanently (301) to its best new page.
+
+Not needed: /, /how-it-works/ and /case-studies/ keep the same address.
+The new privacy page should live at /privacy/, so the old address keeps working. If it ends up
+somewhere else, add: RedirectMatch 301 ^/privacy/?$ /<new address>/
+
+# Old pages
+RedirectMatch 301 ^/about/?$ /our-story/
+RedirectMatch 301 ^/services/?$ /how-it-works/
+RedirectMatch 301 ^/faqs/?$ /how-it-works/
+RedirectMatch 301 ^/portfolio/?$ /case-studies/
+RedirectMatch 301 ^/agencies/?$ /project/
+RedirectMatch 301 ^/agency-contact/?$ /project/
+RedirectMatch 301 ^/contact/?$ /project/
+RedirectMatch 301 ^/freelancers/?$ /join/
+RedirectMatch 301 ^/freelancer-contact/?$ /join/
+RedirectMatch 301 ^/events/?$ /join/
+RedirectMatch 301 ^/cookies/?$ /privacy/
+# No terms page yet: home for now. Change this line if a terms page is added.
+RedirectMatch 301 ^/t-and-cs/?$ /
+
+# Old blog posts: all three are now case study cards
+RedirectMatch 301 ^/2026/01/08/design-jd/?$ /case-studies/
+RedirectMatch 301 ^/2026/01/08/gamification-nation-royal-navy-app/?$ /case-studies/
+RedirectMatch 301 ^/2026/01/08/slenky-sony-tys/?$ /case-studies/
+
+# WordPress feeds
+RedirectMatch 301 ^/(comments/)?feed/?$ /
+
+# Category and tag pages: leftover theme demo content (35 addresses), marked as gone
+RedirectMatch 410 ^/(category|tag)/
+
+After uploading, test a few in a browser, for example https://skillshivex.co.uk/about/ should land
+on /our-story/, and https://skillshivex.co.uk/no-such-page/ should show the "flown the hive" page.
