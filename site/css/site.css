@@ -1,6 +1,12 @@
 /* Base reset (from the prototype export) */
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 
+/* Fonts: hosted on the site (fonts/, from Google Fonts, SIL Open Font Licence), Latin characters only,
+   and only the weights the site uses. Onest and Figtree are variable fonts covering a weight range. */
+@font-face{font-family:"Onest";font-style:normal;font-weight:600 800;font-display:swap;src:url(../fonts/onest-latin-600-800.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/figtree-latin-400-600.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/newsreader-latin-italic-400.woff2) format("woff2")}
+
 /* Site styles */
 /* Layout: people first. A charcoal hive with one pollen accent; each page is a door, the swarm of members is the recurring visual, and serif italics carry the quieter manifesto voice. Deliberately dark-only, as agreed in review. */
 :root{

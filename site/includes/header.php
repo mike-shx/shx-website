@@ -71,8 +71,8 @@ $booking_url = 'https://calendar.app.google/kgdYmcAgwEmCQgDv7';
 <link rel="apple-touch-icon" href="<?= $base ?>/apple-touch-icon.png">
 <link rel="manifest" href="<?= $base ?>/site.webmanifest">
 <meta name="theme-color" content="#101010">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+<link rel="preload" href="<?= $base ?>/fonts/figtree-latin-400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= $base ?>/fonts/onest-latin-600-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= $base ?>/css/site.css">
 </head>
 <body>

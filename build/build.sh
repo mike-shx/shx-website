@@ -6,7 +6,7 @@
 # GitHub Pages preview:  build/build.sh _build/preview /shx-website 1
 # ICUK (go-live zip):    build/build.sh _build/icuk "" 0
 #
-# Keeps the folder addresses (/project/index.html and so on) and copies css/, js/, img/, the icons and the web manifest.
+# Keeps the folder addresses (/project/index.html and so on) and copies css/, js/, img/, fonts/, the icons and the web manifest.
 # With noindex on (preview), every page gets a robots noindex tag and a robots.txt that blocks everything is added.
 # With noindex off (ICUK), a sitemap.xml of the main pages and a robots.txt that allows everything and names it are added.
 # Needs PHP on the command line. Run from anywhere; paths are worked out from this file.
@@ -61,7 +61,7 @@ done
 build_page 404.php 404.html
 rm -f "$out/.php-errors"
 
-cp -R "$site/css" "$site/js" "$site/img" "$out/"
+cp -R "$site/css" "$site/js" "$site/img" "$site/fonts" "$out/"
 # Icons and the web manifest sit at the top of the site, where browsers look for them.
 for f in favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png site.webmanifest; do
   cp "$site/$f" "$out/"
