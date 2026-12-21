@@ -4,9 +4,9 @@ $title = 'Privacy | SkillsHiveX';
 $description = 'How SkillsHiveX collects, uses and protects the information you send us through this website, and the rights you have over it.';
 require __DIR__ . '/../includes/header.php';
 
-// "Last updated": the build date until go-live. At go-live, set the go-live date here, e.g. '15 January 2027'
-// (see tools/golive/go-live-checklist.md). The wording on this page comes from content/privacy.md: change it there first.
-$privacy_updated = '';
+// "Last updated": the go-live date. When the wording changes, set the new date here (empty shows the build date).
+// The wording on this page comes from content/privacy.md: change it there first.
+$privacy_updated = '21 December 2026';
 $updated = $privacy_updated !== '' ? $privacy_updated : date('j F Y');
 $mail = '<a href="mailto:' . htmlspecialchars($contact_email) . '">' . htmlspecialchars($contact_email) . '</a>';
 ?>
