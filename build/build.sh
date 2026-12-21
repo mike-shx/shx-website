@@ -7,7 +7,8 @@
 # ICUK (go-live zip):    build/build.sh _build/icuk "" 0
 #
 # Keeps the folder addresses (/project/index.html and so on) and copies css/, js/, img/, the icons and the web manifest.
-# With noindex on, every page gets a robots noindex tag and a robots.txt that blocks everything is added.
+# With noindex on (preview), every page gets a robots noindex tag and a robots.txt that blocks everything is added.
+# With noindex off (ICUK), a sitemap.xml of the main pages and a robots.txt that allows everything and names it are added.
 # Needs PHP on the command line. Run from anywhere; paths are worked out from this file.
 set -euo pipefail
 
@@ -67,7 +68,22 @@ for f in favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png 
 done
 
 if [ "$noindex" = 1 ]; then
+  # Preview: block everything.
   printf 'User-agent: *\nDisallow: /\n' > "$out/robots.txt"
+else
+  # ICUK: a sitemap of the main pages (not the 404 page), and a robots.txt that allows
+  # everything and points to it.
+  {
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    for page in $pages; do
+      dir=$(dirname "$page")
+      if [ "$dir" = . ]; then path=/; else path=/$dir/; fi
+      echo "  <url><loc>$SHX_SITE_URL$base$path</loc></url>"
+    done
+    echo '</urlset>'
+  } > "$out/sitemap.xml"
+  printf 'User-agent: *\nAllow: /\n\nSitemap: %s\n' "$SHX_SITE_URL$base/sitemap.xml" > "$out/robots.txt"
 fi
 
 # Safety checks: with a base address set, no root path may be left without it.
@@ -81,5 +97,8 @@ tagged=$({ grep -rl 'name="robots" content="noindex' "$out" --include=index.html
 total=$(( $(echo "$pages" | wc -w) + 1 ))
 if [ "$noindex" = 1 ] && [ "$tagged" -ne "$total" ]; then echo "noindex missing from some pages" >&2; exit 1; fi
 if [ "$noindex" = 0 ] && [ "$tagged" -ne 0 ]; then echo "noindex found in a build that must not have it" >&2; exit 1; fi
+# The ICUK robots.txt must never block the site, and the sitemap belongs to the ICUK build only.
+if [ "$noindex" = 0 ] && grep -qxE 'Disallow: */' "$out/robots.txt"; then echo "ICUK robots.txt blocks the site" >&2; exit 1; fi
+if [ "$noindex" = 1 ] && [ -e "$out/sitemap.xml" ]; then echo "sitemap.xml found in the preview build" >&2; exit 1; fi
 
 echo "Done: $total pages (404 included) in $out (base '${base}', noindex $noindex)"
