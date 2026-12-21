@@ -250,7 +250,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pollen)}
 .list li::before{content:"";width:12px;height:13px;margin-top:6px;background:var(--pollen);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .pagehead{padding-block:clamp(40px,6vw,72px) 8px}
 /* Long reading pages (Privacy): one comfortable column */
-.prose{max-width:72ch;display:flex;flex-direction:column;gap:1rem}
+.prose{display:flex;flex-direction:column;gap:1rem}
+.prose > *{max-width:72ch}
 .prose h2{font-size:clamp(1.3rem,2.2vw,1.6rem);margin-top:1.6rem}
 .prose h2:first-child{margin-top:0}
 .prose p{color:var(--smoke);max-width:none}
