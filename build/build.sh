@@ -6,7 +6,7 @@
 # GitHub Pages preview:  build/build.sh _build/preview /shx-website 1
 # ICUK (go-live zip):    build/build.sh _build/icuk "" 0
 #
-# Keeps the folder addresses (/project/index.html and so on) and copies css/, js/ and img/.
+# Keeps the folder addresses (/project/index.html and so on) and copies css/, js/, img/, the icons and the web manifest.
 # With noindex on, every page gets a robots noindex tag and a robots.txt that blocks everything is added.
 # Needs PHP on the command line. Run from anywhere; paths are worked out from this file.
 set -euo pipefail
@@ -48,6 +48,10 @@ done
 rm -f "$out/.php-errors"
 
 cp -R "$site/css" "$site/js" "$site/img" "$out/"
+# Icons and the web manifest sit at the top of the site, where browsers look for them.
+for f in favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png site.webmanifest; do
+  cp "$site/$f" "$out/"
+done
 
 if [ "$noindex" = 1 ]; then
   printf 'User-agent: *\nDisallow: /\n' > "$out/robots.txt"
