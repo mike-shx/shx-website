@@ -30,6 +30,13 @@ out=$(cd "$out" && pwd)
 
 export SHX_BASE=$base
 export SHX_NOINDEX=$noindex
+# Full web address used in link previews (and the ICUK sitemap). Worked out from the base address,
+# so the workflow doesn't need to change: no base = ICUK, /shx-website = the GitHub Pages preview.
+case $base in
+  "")           export SHX_SITE_URL=https://skillshivex.co.uk ;;
+  /shx-website) export SHX_SITE_URL=https://mike-shx.github.io ;;
+  *) echo "Unknown base address '$base': add its site address to build.sh" >&2; exit 2 ;;
+esac
 
 # Every page is site/index.php or site/<folder>/index.php (site/includes holds the shared parts, not pages).
 pages=$(cd "$site" && ls index.php */index.php | grep -v '^includes/')

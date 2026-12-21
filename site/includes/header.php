@@ -9,6 +9,22 @@ $description = $description ?? '';
 $base = rtrim((string) getenv('SHX_BASE'), '/');
 // Preview builds only (SHX_NOINDEX=1): keep the page out of search engines. Never set for ICUK.
 $noindex = getenv('SHX_NOINDEX') === '1';
+// Full web address of the site (no base, no trailing slash), for link previews and the sitemap.
+// build/build.sh sets it: https://skillshivex.co.uk for ICUK, https://mike-shx.github.io for the preview.
+$site_url = rtrim((string) (getenv('SHX_SITE_URL') ?: 'https://skillshivex.co.uk'), '/');
+
+// Link previews (Open Graph / Twitter): each page's own share image; any other page uses the home one.
+$share_images = [
+  'home'         => 'og-home.jpg',
+  'project'      => 'og-project.jpg',
+  'join'         => 'og-join.jpg',
+  'how-it-works' => 'og-how-it-works.jpg',
+  'case-studies' => 'og-case-studies.jpg',
+  'our-story'    => 'og-our-story.jpg',
+];
+$share_image = $site_url . $base . '/img/share/' . ($share_images[$page] ?? 'og-home.jpg');
+// Only the six main pages have a fixed address to share (not the 404 page).
+$share_url = isset($share_images[$page]) ? $site_url . $base . ($page === 'home' ? '/' : '/' . $page . '/') : '';
 
 // Where the project and join forms send submissions: the Apps Script web app (tools/forms/Code.gs).
 // Not secret: it's visible in every page. If the script is redeployed as a NEW deployment, update this.
@@ -30,6 +46,26 @@ $booking_url = 'https://calendar.app.google/kgdYmcAgwEmCQgDv7';
 <?php if ($description !== ''): ?>
 <meta name="description" content="<?= htmlspecialchars($description) ?>">
 <?php endif; ?>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkillsHiveX">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="<?= htmlspecialchars($title) ?>">
+<?php if ($description !== ''): ?>
+<meta property="og:description" content="<?= htmlspecialchars($description) ?>">
+<?php endif; ?>
+<?php if ($share_url !== ''): ?>
+<meta property="og:url" content="<?= htmlspecialchars($share_url) ?>">
+<?php endif; ?>
+<meta property="og:image" content="<?= htmlspecialchars($share_image) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<?= htmlspecialchars($title) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= htmlspecialchars($title) ?>">
+<?php if ($description !== ''): ?>
+<meta name="twitter:description" content="<?= htmlspecialchars($description) ?>">
+<?php endif; ?>
+<meta name="twitter:image" content="<?= htmlspecialchars($share_image) ?>">
 <link rel="icon" href="<?= $base ?>/favicon.ico" sizes="32x32">
 <link rel="icon" href="<?= $base ?>/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= $base ?>/apple-touch-icon.png">
