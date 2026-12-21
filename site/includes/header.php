@@ -23,6 +23,7 @@ $share_images = [
   'how-it-works' => 'og-how-it-works.jpg',
   'case-studies' => 'og-case-studies.jpg',
   'our-story'    => 'og-our-story.jpg',
+  'privacy'      => 'og-home.jpg',
 ];
 $share_image = $site_url . $base . '/img/share/' . ($share_images[$page] ?? 'og-home.jpg');
 // Only the six main pages have a fixed address to share (not the 404 page).

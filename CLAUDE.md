@@ -7,7 +7,7 @@ Temporary review site while ICUK uploads are on hold (public, noindex): https://
 
 ## How the repo is laid out
 - `site/` – everything that goes on the web. Only this folder is uploaded to the hosting.
-- `site/index.php` – the home page. Each other page is a folder with its own `index.php`: `project/`, `join/`, `how-it-works/`, `case-studies/`, `our-story/` (addresses like `/project/`). `site/404.php` is the not found page; the build makes it `/404.html`.
+- `site/index.php` – the home page. Each other page is a folder with its own `index.php`: `project/`, `join/`, `how-it-works/`, `case-studies/`, `our-story/`, `privacy/` (addresses like `/project/`). `site/404.php` is the not found page; the build makes it `/404.html`.
 - `site/includes/header.php` and `site/includes/footer.php` – the shared header and footer, pulled into every page with PHP. Each page sets `$page`, `$title` and `$description` first; the header also writes the link preview tags from them. `site/includes/hive-strip.php` is the "Who's in the hive" section shared by Home, How it works and Join: change it there, not in the pages.
 - `site/css/site.css`, `site/js/site.js`, `site/img/`, `site/fonts/` – shared styles, script, images and fonts. The fonts (Onest, Figtree, Newsreader) are hosted on the site, not loaded from Google: Latin only, just the weights in use (Onest 600–800, Figtree 400–600, Newsreader italic 400). Using a new weight means adding its file.
 - Base address: the header sets `$base` from `SHX_BASE` (empty on ICUK, `/shx-website` on the preview). Every root path in PHP is written `<?= $base ?>/img/…`, `<?= $base ?>/project/` and so on; `site.js` gets it from `data-base` on `<html>`. Paths inside `site.css` must be relative (`../img/…`). Pages must not use `$_SERVER` or anything else that needs a web server, because the build runs them without one.
@@ -44,7 +44,7 @@ SHX sounds like a practical, generous collaborator: human, useful, curious and q
 - UK English spelling.
 
 ## Known issues to fix before go-live
-1. Forms: connected (Dec 2026) to a Google Sheet with email alerts. Still to do: the privacy page and the privacy line under each form (drafts need Mike's approval).
+1. Forms: connected (Dec 2026) to a Google Sheet with email alerts. The privacy page (`/privacy/`, wording from `content/privacy.md`, approved 21 Dec 2026) and the privacy line under each form are done. `content/privacy.md` is the source of truth for the privacy page, footer and home quote: change it first. Still to do before go-live: see `tools/golive/go-live-checklist.md` (cookie audit, privacy page date, `.htaccess`).
 2. The booking calendar is a mock. Agreed for V1: replace it with a Google Calendar appointment schedule.
 
 ## Working style

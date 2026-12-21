@@ -87,6 +87,7 @@ require __DIR__ . '/../includes/header.php';
           </fieldset>
           <p class="err" id="projErr" role="alert" hidden>Please add your name, a valid email and a line about the project.</p>
           <p class="err" id="projFail" role="alert" hidden>Sorry, that didn't send. Please email us at <a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a> instead.</p>
+          <p class="form-note">We'll use these details to reply and to introduce people who could help. <a href="<?= $base ?>/privacy/">Read our privacy notice</a>.</p>
           <div><button class="btn solid" type="submit">Send my project</button></div>
         </form>
         <div class="done" id="projDone" hidden>

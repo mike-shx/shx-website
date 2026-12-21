@@ -54,6 +54,7 @@ require __DIR__ . '/../includes/header.php';
           </fieldset>
           <p class="err" id="joinErr" role="alert" hidden>Please add your name and a valid email, and choose whether we can look at your LinkedIn profile.</p>
           <p class="err" id="joinFail" role="alert" hidden>Sorry, that didn't send. Please email us at <a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a> instead.</p>
+          <p class="form-note">We'll use these details to reply and to arrange your conversation with us. <a href="<?= $base ?>/privacy/">Read our privacy notice</a>.</p>
           <div><button class="btn solid" type="submit">Join now</button></div>
         </form>
         <div class="done" id="joinDone" hidden>

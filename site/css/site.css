@@ -238,6 +238,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pollen)}
 @media (max-width:620px){.row2{grid-template-columns:1fr}}
 .done{border:1px solid var(--pollen);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;background:color-mix(in srgb,var(--pollen) 8%,transparent)}
 .err{color:var(--amber);font-size:.9rem}
+.form-note{font-size:.9rem;color:var(--smoke);margin-bottom:-14px}
+.form-note a{color:var(--paper);text-underline-offset:3px}
+.form-note a:hover{color:var(--amber)}
 .formgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 @media (max-width:900px){.formgrid{grid-template-columns:1fr}}
 .side{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px}
@@ -246,6 +249,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pollen)}
 .list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
 .list li::before{content:"";width:12px;height:13px;margin-top:6px;background:var(--pollen);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .pagehead{padding-block:clamp(40px,6vw,72px) 8px}
+/* Long reading pages (Privacy): one comfortable column */
+.prose{max-width:72ch;display:flex;flex-direction:column;gap:1rem}
+.prose h2{font-size:clamp(1.3rem,2.2vw,1.6rem);margin-top:1.6rem}
+.prose h2:first-child{margin-top:0}
+.prose p{color:var(--smoke);max-width:none}
+.prose em{font-style:italic;color:var(--paper)}
+.prose a{color:var(--paper);text-underline-offset:3px}
+.prose a:hover{color:var(--amber)}
 .pagehead.notfound{padding-block:clamp(64px,12vw,140px)}
 .notfound .doors{margin-top:12px}
 
