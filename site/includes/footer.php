@@ -14,7 +14,15 @@
     <a class="brand" href="<?= $base ?>/" aria-label="SkillsHiveX home">
       <img class="logo" src="<?= $base ?>/img/logo.png" alt="SkillsHiveX" width="355" height="171">
     </a>
-    <small>Prototype V3 · 19 Nov 2026 · Images and avatars are placeholders</small>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="<?= $base ?>/">Home</a>
+      <a href="<?= $base ?>/how-it-works/">How it works</a>
+      <a href="<?= $base ?>/case-studies/">Case studies</a>
+      <a href="<?= $base ?>/our-story/">Our story</a>
+      <a href="<?= $base ?>/join/">Join the hive</a>
+      <a href="<?= $base ?>/project/">Bring a project</a>
+    </nav>
+    <p class="foot-mail"><a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a></p>
   </div>
 </footer>
 
