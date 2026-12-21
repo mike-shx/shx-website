@@ -80,8 +80,8 @@ require __DIR__ . '/includes/header.php';
       <div class="quote">
         <span class="mark" aria-hidden="true">"</span>
         <div>
-          <blockquote>It felt less like hiring a supplier and more like borrowing a team who already trusted each other.</blockquote>
-          <cite>Steph, community member</cite>
+          <blockquote>A super smart concept, and I was hooked immediately.</blockquote>
+          <cite>Steph Thommen, Fractional Head of People</cite>
         </div>
       </div>
     </div>
