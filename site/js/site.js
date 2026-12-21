@@ -208,7 +208,12 @@
     gnOpen.addEventListener('click',()=>{gnBox.hidden=false;document.body.style.overflow='hidden';gnBox.scrollTop=0;gnClose.focus();});
     gnClose.addEventListener('click',shut);
     gnBox.addEventListener('click',e=>{ if(e.target===gnBox) shut(); });
-    addEventListener('keydown',e=>{ if(e.key==='Escape' && !gnBox.hidden) shut(); });
+    addEventListener('keydown',e=>{
+      if(gnBox.hidden) return;
+      if(e.key==='Escape') shut();
+      // Keep keyboard focus inside the open view: its only control is Close
+      if(e.key==='Tab'){ e.preventDefault(); gnClose.focus(); }
+    });
   }
   // ---------- Founder video: click to play ----------
   // Nothing loads from YouTube until the play button is pressed; then the thumbnail is swapped

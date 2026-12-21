@@ -18,7 +18,7 @@ require __DIR__ . '/../includes/case-studies.php';
     </div>
   </section>
   <section class="blk band" style="padding-top:8px">
-    <div class="wrap"><div class="cards" id="allCases">
+    <div class="wrap"><h2 class="sr">All case studies</h2><div class="cards" id="allCases">
 <?php foreach ($shx_cases as $c) echo shx_case_card($c); ?>
     </div></div>
   </section>

@@ -14,7 +14,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </section>
   <section class="blk band" style="padding-top:24px">
-    <div class="wrap"><div class="journey grow" id="howJourney"></div></div>
+    <div class="wrap"><h2 class="sr">The four steps</h2><div class="journey grow" id="howJourney"></div></div>
   </section>
   <section class="blk alt band">
     <div class="wrap two">

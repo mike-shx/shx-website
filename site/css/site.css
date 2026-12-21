@@ -276,7 +276,7 @@ footer small{color:var(--smoke)}
 @media (max-width:760px){.gn-scroll img{width:880px}.gn-hint{display:block}}
 .gn-details{border:1px solid var(--wax);border-radius:14px;padding:16px 18px}
 .gn-details summary{cursor:pointer;font-weight:600}
-.gn-details h3{margin-top:12px;font-size:1.1rem}
+.gn-details h2{margin-top:12px;font-size:1.1rem;letter-spacing:-.01em}
 .gn-text{margin:0;padding-left:0;list-style:none;display:grid;gap:8px;color:var(--smoke);max-width:70ch}
 .gn-text b{color:var(--paper);font-weight:600;margin-right:4px}
 .gn-box{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink) 94%,transparent);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}

@@ -85,7 +85,7 @@ require __DIR__ . '/../includes/header.php';
             <!-- Spam trap: hidden from people, so anything typed here means a bot. -->
             <div class="hp" aria-hidden="true"><label for="p-website">Leave this empty</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           </fieldset>
-          <p class="err" id="projErr" hidden>Please add your name, a valid email and a line about the project.</p>
+          <p class="err" id="projErr" role="alert" hidden>Please add your name, a valid email and a line about the project.</p>
           <p class="err" id="projFail" role="alert" hidden>Sorry, that didn't send. Please email us at <a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a> instead.</p>
           <div><button class="btn solid" type="submit">Send my project</button></div>
         </form>

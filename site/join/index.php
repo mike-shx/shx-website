@@ -52,7 +52,7 @@ require __DIR__ . '/../includes/header.php';
             <!-- Spam trap: hidden from people, so anything typed here means a bot. -->
             <div class="hp" aria-hidden="true"><label for="j-website">Leave this empty</label><input id="j-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           </fieldset>
-          <p class="err" id="joinErr" hidden>Please add your name and a valid email, and choose whether we can look at your LinkedIn profile.</p>
+          <p class="err" id="joinErr" role="alert" hidden>Please add your name and a valid email, and choose whether we can look at your LinkedIn profile.</p>
           <p class="err" id="joinFail" role="alert" hidden>Sorry, that didn't send. Please email us at <a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a> instead.</p>
           <div><button class="btn solid" type="submit">Join now</button></div>
         </form>
