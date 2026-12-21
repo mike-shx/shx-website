@@ -286,7 +286,7 @@ footer .brand .logo{height:96px}
 .consent p a:hover{color:var(--amber)}
 .consent-btns{display:flex;gap:10px;flex-wrap:wrap}
 .consent .btn{padding:11px 18px;font-size:.92rem}
-@media (max-width:620px){.consent-btns{width:100%}.consent .btn{flex:1}}
+@media (max-width:620px){.consent-btns{width:100%}.consent .btn{flex:1;min-height:44px}}
 /* Founder video: the note about YouTube cookies under the player */
 .video-note{font-size:.85rem;color:var(--smoke)}
 .video-note a{color:var(--paper);text-underline-offset:3px}
