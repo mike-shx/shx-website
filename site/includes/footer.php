@@ -9,20 +9,36 @@
 <?php endif; ?>
 </main>
 
-<footer class="band">
-  <div class="wrap">
+<footer class="band site-foot">
+  <div class="wrap foot-grid">
     <a class="brand" href="<?= $base ?>/" aria-label="SkillsHiveX home">
       <img class="logo" src="<?= $base ?>/img/logo.png" alt="SkillsHiveX" width="355" height="171">
     </a>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="<?= $base ?>/">Home</a>
-      <a href="<?= $base ?>/how-it-works/">How it works</a>
-      <a href="<?= $base ?>/case-studies/">Case studies</a>
-      <a href="<?= $base ?>/our-story/">Our story</a>
-      <a href="<?= $base ?>/join/">Join the hive</a>
-      <a href="<?= $base ?>/project/">Bring a project</a>
+      <div>
+        <h2 class="foot-h">Explore</h2>
+        <ul>
+          <li><a href="<?= $base ?>/project/">Bring a project</a></li>
+          <li><a href="<?= $base ?>/join/">Join the hive</a></li>
+          <li><a href="<?= $base ?>/how-it-works/">How it works</a></li>
+          <li><a href="<?= $base ?>/case-studies/">Case studies</a></li>
+          <li><a href="<?= $base ?>/our-story/">Our story</a></li>
+          <li><a href="<?= $base ?>/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Get in touch</h2>
+        <ul>
+          <li><a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a></li>
+          <li><a href="https://www.linkedin.com/company/skills-hive-x-ltd" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.facebook.com/skills.hive" target="_blank" rel="noopener">Facebook<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://x.com/SkillsHiveX" target="_blank" rel="noopener">X<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
     </nav>
-    <p class="foot-mail"><a href="mailto:<?= htmlspecialchars($contact_email) ?>"><?= htmlspecialchars($contact_email) ?></a></p>
+  </div>
+  <div class="wrap foot-legal">
+    <p>&copy; <?= date('Y') ?> Skills Hive Decentral Ltd, trading as SkillsHiveX. Registered in England and Wales, company number 15063488. Registered office: 76 Croham Road, South Croydon, England, CR2 7BD.</p>
   </div>
 </footer>
 

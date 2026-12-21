@@ -7,6 +7,8 @@ $description = $description ?? '';
 // Base address put in front of every link, image, CSS and JS path. Empty on ICUK, so addresses stay as /project/ etc.
 // The GitHub Pages preview build sets SHX_BASE=/shx-website (see build/build.sh).
 $base = rtrim((string) getenv('SHX_BASE'), '/');
+// Dates (the footer year, the privacy page's build date) use UK time.
+date_default_timezone_set('Europe/London');
 // Preview builds only (SHX_NOINDEX=1): keep the page out of search engines. Never set for ICUK.
 $noindex = getenv('SHX_NOINDEX') === '1';
 // Full web address of the site (no base, no trailing slash), for link previews and the sitemap.

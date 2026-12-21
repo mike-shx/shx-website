@@ -252,16 +252,21 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pollen)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 
 /* Footer */
-footer{border-top:1px solid var(--wax);padding-block:40px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer .brand .logo{height:120px}
-footer small{color:var(--smoke)}
-.foot-nav{display:flex;flex-wrap:wrap;gap:4px 6px}
-.foot-nav a,.foot-mail a{color:var(--smoke);text-decoration:none;padding:8px 10px;border-radius:999px;font-size:.95rem}
-.foot-nav a:hover,.foot-mail a:hover{color:var(--paper)}
-.foot-mail a{color:var(--pollen)}
-.foot-mail a:hover{text-decoration:underline}
-@media (max-width:620px){footer .wrap{flex-direction:column;align-items:flex-start}.foot-nav{margin-left:-10px}.foot-mail{margin-left:-10px}}
+/* Quieter than the header: plain links in columns, no pills or current-page highlight */
+footer{border-top:1px solid var(--wax);padding-block:48px 28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+footer .brand .logo{height:96px}
+.foot-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.foot-h{font:600 .74rem/1 var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--smoke);margin:0 0 10px}
+.foot-nav ul{list-style:none;margin:0;padding:0}
+.foot-nav a{display:inline-block;padding:5px 0;color:var(--smoke);text-decoration:none;font-size:.92rem}
+.foot-nav a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.foot-legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--wax)}
+.foot-legal p{max-width:none;font-size:.8rem;line-height:1.5;color:var(--smoke)}
+@media (max-width:620px){
+  .foot-grid,.foot-nav{grid-template-columns:1fr;gap:28px}
+  .foot-nav a{display:flex;align-items:center;min-height:44px;padding:0}
+}
 
 /* Review notes */
 /* Graphic novel (Our story) */
