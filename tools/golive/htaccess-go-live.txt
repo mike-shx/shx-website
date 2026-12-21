@@ -1,0 +1,85 @@
+The live site's .htaccess (ICUK account shxlive)
+=========================================================
+
+This file is a note, not a .htaccess file. It lives in tools/, so it is never uploaded, and the
+repo never holds a real .htaccess. Create the live one by hand in ICUK's File Manager, in the top
+folder of the site (next to index.html), and paste in everything between the two "-----" lines.
+
+It has no password lines (the live site is public) and no staging redirect (shxstaging stays our
+password-protected test site with its own hand-made .htaccess). Never copy this onto shxstaging.
+
+How it works: the old-address redirects come first and go straight to the full https address,
+so even http://www.skillshivex.co.uk/about/ reaches /our-story/ in one hop. Then any request on
+http or on www goes to the same address on https://skillshivex.co.uk, also in one hop.
+The redirects were agreed with Mike on 21 Dec 2026 from the old WordPress site's pages and posts.
+/, /how-it-works/, /case-studies/ and /privacy/ keep their addresses, so they need no redirect.
+
+---------------------------------------------------------------------------------------------
+# SkillsHiveX live site. Created by hand at go-live (21 Dec 2026); not in the repo.
+
+# Not found page
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Old WordPress pages, straight to their new pages
+RewriteRule ^about/?$ https://skillshivex.co.uk/our-story/ [R=301,L]
+RewriteRule ^services/?$ https://skillshivex.co.uk/how-it-works/ [R=301,L]
+RewriteRule ^faqs/?$ https://skillshivex.co.uk/how-it-works/ [R=301,L]
+RewriteRule ^portfolio/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+RewriteRule ^agencies/?$ https://skillshivex.co.uk/project/ [R=301,L]
+RewriteRule ^agency-contact/?$ https://skillshivex.co.uk/project/ [R=301,L]
+RewriteRule ^contact/?$ https://skillshivex.co.uk/project/ [R=301,L]
+RewriteRule ^freelancers/?$ https://skillshivex.co.uk/join/ [R=301,L]
+RewriteRule ^freelancer-contact/?$ https://skillshivex.co.uk/join/ [R=301,L]
+RewriteRule ^events/?$ https://skillshivex.co.uk/join/ [R=301,L]
+RewriteRule ^cookies/?$ https://skillshivex.co.uk/privacy/ [R=301,L]
+# No terms page yet: home for now. Change this line if a terms page is added.
+RewriteRule ^t-and-cs/?$ https://skillshivex.co.uk/ [R=301,L]
+
+# Old blog posts: all three are now case study cards
+RewriteRule ^2026/01/08/design-jd/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+RewriteRule ^2026/01/08/gamification-nation-royal-navy-app/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+RewriteRule ^2026/01/08/slenky-sony-tys/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+
+# Old WordPress feeds
+RewriteRule ^(comments/)?feed/?$ https://skillshivex.co.uk/ [R=301,L]
+
+# Old category and tag pages (leftover theme demo content): gone
+RewriteRule ^(category|tag)/ - [G,L]
+
+# www (on http or https) to https://skillshivex.co.uk, keeping the rest of the address, in one hop
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://skillshivex.co.uk%{REQUEST_URI} [R=301,L]
+
+# http to https, keeping the rest of the address
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://skillshivex.co.uk%{REQUEST_URI} [R=301,L]
+---------------------------------------------------------------------------------------------
+
+
+If the site gets stuck in a redirect loop
+-----------------------------------------
+"Too many redirects" on every page means the server can't see that the visitor is on https
+(this happens behind some load balancers). In the "http to https" block, add this line straight
+after  RewriteCond %{HTTPS} !=on  and test again:
+
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+
+If it still loops, delete the "http to https" block (its three lines) so the site works, and ask
+ICUK how to force https on the account. The www redirect can stay.
+
+
+Tests after the switch (each should land in ONE hop, with the padlock)
+---------------------------------------------------------------------
+- http://skillshivex.co.uk/            -> https://skillshivex.co.uk/
+- http://www.skillshivex.co.uk/join/   -> https://skillshivex.co.uk/join/
+- https://www.skillshivex.co.uk/       -> https://skillshivex.co.uk/
+- https://skillshivex.co.uk/about/     -> https://skillshivex.co.uk/our-story/
+- http://www.skillshivex.co.uk/about/  -> https://skillshivex.co.uk/our-story/
+- https://skillshivex.co.uk/2026/01/08/design-jd/ -> https://skillshivex.co.uk/case-studies/
+- https://skillshivex.co.uk/tag/venice/ -> "Gone" (410)
+- https://skillshivex.co.uk/no-such-page/ -> the "This page has flown the hive." page
+- https://skillshivex.co.uk/privacy/, /how-it-works/, /case-studies/ -> open directly, no redirect
+To see the hops, use a redirect checker (search "redirect checker") or your browser's developer
+tools (Network tab, "Preserve log" ticked).
