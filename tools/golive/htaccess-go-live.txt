@@ -1,61 +1,85 @@
-Lines to add BY HAND to the live site's .htaccess on ICUK at go-live
-===================================================================
+The live site's .htaccess (ICUK account shxlive)
+=========================================================
 
-This file is a note, not a .htaccess file. It lives in tools/, so it is never uploaded.
-The repo never holds a real .htaccess: the staging one carries the password protection and
-is managed by hand on the server, and an uploaded copy would overwrite it.
+This file is a note, not a .htaccess file. It lives in tools/, so it is never uploaded, and the
+repo never holds a real .htaccess. Create the live one by hand in ICUK's File Manager, in the top
+folder of the site (next to index.html), and paste in everything between the two "-----" lines.
 
-At go-live, open the live site's .htaccess on ICUK and add these lines (keep anything already there).
+It has no password lines (the live site is public) and no staging redirect (shxstaging stays our
+password-protected test site with its own hand-made .htaccess). Never copy this onto shxstaging.
 
+How it works: the old-address redirects come first and go straight to the full https address,
+so even http://www.skillshivex.co.uk/about/ reaches /our-story/ in one hop. Then any request on
+http or on www goes to the same address on https://skillshivex.co.uk, also in one hop.
+The redirects were agreed with Mike on 21 Dec 2026 from the old WordPress site's pages and posts.
+/, /how-it-works/, /case-studies/ and /privacy/ keep their addresses, so they need no redirect.
 
-1. Not found page
------------------
-The ICUK build has a 404.html at the top of the site. This line tells Apache to show it for
-any address that doesn't exist:
+---------------------------------------------------------------------------------------------
+# SkillsHiveX live site. Created by hand at go-live (21 Dec 2026); not in the repo.
 
+# Not found page
 ErrorDocument 404 /404.html
 
-
-2. Redirects from the old WordPress addresses
----------------------------------------------
-Agreed with Mike on 21 Dec 2026. The old pages and posts were listed from the live WordPress site
-(it has no sitemap). Each line matches one old address exactly, with or without the final slash,
-and sends it permanently (301) to its best new page.
-
-Not needed: /, /how-it-works/ and /case-studies/ keep the same address.
-The new privacy page should live at /privacy/, so the old address keeps working. If it ends up
-somewhere else, add: RedirectMatch 301 ^/privacy/?$ /<new address>/
-
-# www to the main address, keeping the rest of the address (e.g. www.../about/ -> https://skillshivex.co.uk/about/)
 RewriteEngine On
-RewriteCond %{HTTP_HOST} ^www\.skillshivex\.co\.uk$ [NC]
-RewriteRule ^(.*)$ https://skillshivex.co.uk/$1 [R=301,L]
 
-# Old pages
-RedirectMatch 301 ^/about/?$ /our-story/
-RedirectMatch 301 ^/services/?$ /how-it-works/
-RedirectMatch 301 ^/faqs/?$ /how-it-works/
-RedirectMatch 301 ^/portfolio/?$ /case-studies/
-RedirectMatch 301 ^/agencies/?$ /project/
-RedirectMatch 301 ^/agency-contact/?$ /project/
-RedirectMatch 301 ^/contact/?$ /project/
-RedirectMatch 301 ^/freelancers/?$ /join/
-RedirectMatch 301 ^/freelancer-contact/?$ /join/
-RedirectMatch 301 ^/events/?$ /join/
-RedirectMatch 301 ^/cookies/?$ /privacy/
+# Old WordPress pages, straight to their new pages
+RewriteRule ^about/?$ https://skillshivex.co.uk/our-story/ [R=301,L]
+RewriteRule ^services/?$ https://skillshivex.co.uk/how-it-works/ [R=301,L]
+RewriteRule ^faqs/?$ https://skillshivex.co.uk/how-it-works/ [R=301,L]
+RewriteRule ^portfolio/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+RewriteRule ^agencies/?$ https://skillshivex.co.uk/project/ [R=301,L]
+RewriteRule ^agency-contact/?$ https://skillshivex.co.uk/project/ [R=301,L]
+RewriteRule ^contact/?$ https://skillshivex.co.uk/project/ [R=301,L]
+RewriteRule ^freelancers/?$ https://skillshivex.co.uk/join/ [R=301,L]
+RewriteRule ^freelancer-contact/?$ https://skillshivex.co.uk/join/ [R=301,L]
+RewriteRule ^events/?$ https://skillshivex.co.uk/join/ [R=301,L]
+RewriteRule ^cookies/?$ https://skillshivex.co.uk/privacy/ [R=301,L]
 # No terms page yet: home for now. Change this line if a terms page is added.
-RedirectMatch 301 ^/t-and-cs/?$ /
+RewriteRule ^t-and-cs/?$ https://skillshivex.co.uk/ [R=301,L]
 
 # Old blog posts: all three are now case study cards
-RedirectMatch 301 ^/2026/01/08/design-jd/?$ /case-studies/
-RedirectMatch 301 ^/2026/01/08/gamification-nation-royal-navy-app/?$ /case-studies/
-RedirectMatch 301 ^/2026/01/08/slenky-sony-tys/?$ /case-studies/
+RewriteRule ^2026/01/08/design-jd/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+RewriteRule ^2026/01/08/gamification-nation-royal-navy-app/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
+RewriteRule ^2026/01/08/slenky-sony-tys/?$ https://skillshivex.co.uk/case-studies/ [R=301,L]
 
-# WordPress feeds
-RedirectMatch 301 ^/(comments/)?feed/?$ /
+# Old WordPress feeds
+RewriteRule ^(comments/)?feed/?$ https://skillshivex.co.uk/ [R=301,L]
 
-# Category and tag pages: leftover theme demo content (35 addresses), marked as gone
-RedirectMatch 410 ^/(category|tag)/
+# Old category and tag pages (leftover theme demo content): gone
+RewriteRule ^(category|tag)/ - [G,L]
 
-After uploading, test a few in a browser, for example https://skillshivex.co.uk/about/ should land
-on /our-story/, and https://skillshivex.co.uk/no-such-page/ should show the "flown the hive" page.
+# www (on http or https) to https://skillshivex.co.uk, keeping the rest of the address, in one hop
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://skillshivex.co.uk%{REQUEST_URI} [R=301,L]
+
+# http to https, keeping the rest of the address
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://skillshivex.co.uk%{REQUEST_URI} [R=301,L]
+---------------------------------------------------------------------------------------------
+
+
+If the site gets stuck in a redirect loop
+-----------------------------------------
+"Too many redirects" on every page means the server can't see that the visitor is on https
+(this happens behind some load balancers). In the "http to https" block, add this line straight
+after  RewriteCond %{HTTPS} !=on  and test again:
+
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+
+If it still loops, delete the "http to https" block (its three lines) so the site works, and ask
+ICUK how to force https on the account. The www redirect can stay.
+
+
+Tests after the switch (each should land in ONE hop, with the padlock)
+---------------------------------------------------------------------
+- http://skillshivex.co.uk/            -> https://skillshivex.co.uk/
+- http://www.skillshivex.co.uk/join/   -> https://skillshivex.co.uk/join/
+- https://www.skillshivex.co.uk/       -> https://skillshivex.co.uk/
+- https://skillshivex.co.uk/about/     -> https://skillshivex.co.uk/our-story/
+- http://www.skillshivex.co.uk/about/  -> https://skillshivex.co.uk/our-story/
+- https://skillshivex.co.uk/2026/01/08/design-jd/ -> https://skillshivex.co.uk/case-studies/
+- https://skillshivex.co.uk/tag/venice/ -> "Gone" (410)
+- https://skillshivex.co.uk/no-such-page/ -> the "This page has flown the hive." page
+- https://skillshivex.co.uk/privacy/, /how-it-works/, /case-studies/ -> open directly, no redirect
+To see the hops, use a redirect checker (search "redirect checker") or your browser's developer
+tools (Network tab, "Preserve log" ticked).
