@@ -20,9 +20,7 @@ require __DIR__ . '/includes/header.php';
           <a class="btn line" href="<?= $base ?>/join/">Join the hive</a>
         </div>
       </div>
-      <div class="swarm-panel">
-        <div class="swarm-cap"><span>Meet the hive</span><span>Inner Hive founders at the centre</span></div>
-      </div>
+      <div class="swarm-panel"></div>
     </div>
   </section>
 
